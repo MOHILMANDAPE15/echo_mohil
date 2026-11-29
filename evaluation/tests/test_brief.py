@@ -12,7 +12,7 @@ class BriefTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory(); root = Path(self.tmp.name) / 'echoes' / 'rhea'
         root.mkdir(parents=True)
         (root / 'manifest.json').write_text(json.dumps({'id': 'rhea', 'name': 'Rhea', 'type': 'custom'}))
-        (root / 'philosophy.md').write_text('# Documented philosophy\n\nx\n\n## Working principles\n\n- **Measure first.** When it applies: tuning. Evidence: [talk](evidences/x/talk.md), [site](https://example.com).\n\n## Questions they ask\n\n- What did you measure?\n\n## What they reject\n\n<placeholder>\n')
+        (root / 'philosophy.md').write_text('# Documented philosophy\n\nx\n\n## Working principles\n\n- **Measure first.** When it applies: tuning. How they check it: what did you measure? See [site](https://example.com) and [talk](evidences/x/talk.md). Evidence: c1.\n\n## Questions they ask\n\n- What did you measure?\n\n## What they reject\n\n<placeholder>\n')
         (root / 'psychology.md').write_text('## How they speak\n\n- Short.\n')
         (root / 'sources.jsonl').write_text(json.dumps({'title': 'Brief from user', 'locator': 'user description'}) + '\n')
         self.root = root
@@ -25,9 +25,13 @@ class BriefTests(unittest.TestCase):
         self.assertIn('# Working like Rhea', text)
         self.assertIn('Measure first', text)
         self.assertIn('What did you measure?', text)
+        self.assertIn('- [ ] What did you measure?', text)  # checklist built from the check clause
         self.assertIn('user description', text)
         self.assertNotIn('<placeholder>', text)
         self.assertIn('invented character', text)
+        self.assertIn('## When principles conflict with the task', text)
+        self.assertNotIn('Tone, when writing', text)     # voice only with --with-voice
+        self.assertNotIn('Evidence:', text)
         self.assertNotIn('](evidences/', text)          # local links flattened
         self.assertIn('[site](https://example.com)', text)  # web links kept
 

@@ -22,6 +22,18 @@ It works inside Claude Code and Codex, right where you code, plan and research. 
   <img src="assets/demo.svg" alt="Four echoes: John Carmack reviewing code, Dieter Rams critiquing a settings screen, Ada Lovelace in conversation, and a custom hype-friend echo" width="100%">
 </p>
 
+## How well it works
+
+Same echoes, same tasks, judged blind (1 to 5) against an earlier draft of the skill:
+
+| Segment | What we tested | Earlier draft | Echo 1.0 |
+| --- | --- | --- | --- |
+| **Conversation** | Two public-figure echoes, 8 questions each | Habit-free replies 2.0 | **4.5** |
+| **Code review** | A Python file with 6 planted bugs, a rewrite, a perf plan | 6/6 bugs, clean experience 3 | **6/6 bugs, 5** |
+| **Product design** | A cluttered settings screen and an onboarding plan | Usefulness 3 | **5** |
+
+Full scores, including where the earlier draft did better, are in [results](docs/results.md).
+
 ## Install
 
 **Claude Code** (one command):
@@ -117,7 +129,7 @@ Want to see a finished one first? The [samples](samples/README.md) folder shows 
 
 ## Learn more
 
-[Beginner guide](docs/guide.md) · [Setup and upgrading](docs/setup.md) · [Specification](docs/specification.md) · [Testing](docs/verification.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+[Beginner guide](docs/guide.md) · [Results](docs/results.md) · [Setup and upgrading](docs/setup.md) · [Specification](docs/specification.md) · [Testing](docs/verification.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
 ## License
 
