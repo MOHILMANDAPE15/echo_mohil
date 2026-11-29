@@ -2,7 +2,7 @@
 
 ## Install
 
-**Claude Code plugin (recommended):**
+**Plugin install (recommended):**
 
 ```text
 /plugin install echo --marketplace romene-dev/echo
@@ -10,14 +10,14 @@
 
 Or in two steps: `/plugin marketplace add romene-dev/echo`, then `/plugin install echo@echo`. Update later with `claude plugin update echo`.
 
-**Into one project** (Claude Code or Codex), with Python 3.10+:
+**Into one project**, with Python 3.10+:
 
 ```bash
 git clone https://github.com/romene-dev/echo.git
 python3 echo/scripts/install_project.py --host claude --project /path/to/your/project
 ```
 
-Use `--host codex` for Codex. The installer copies the skill to `.claude/skills/echo/` (or `.agents/skills/echo/`) and creates three folders in your project:
+Use `--host codex` if your agent reads skills from `.agents/skills/`. The installer copies the skill to `.claude/skills/echo/` (or `.agents/skills/echo/`) and creates three folders in your project:
 
 | Folder | What's in it | Commit it? |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ Use `--host codex` for Codex. The installer copies the skill to `.claude/skills/
 
 It never overwrites an installed skill. After a plugin install, the skill offers to create these folders the first time you use it.
 
-**Codex skill installer:**
+**Skill installer:**
 
 ```text
 $skill-installer install https://github.com/romene-dev/echo/tree/main/skills/echo
@@ -35,7 +35,7 @@ $skill-installer install https://github.com/romene-dev/echo/tree/main/skills/ech
 
 ## First run
 
-Start a new chat (a newly installed skill usually loads only in a new session), then type `/echo help` in Claude Code or `$echo help` in Codex. Once the skill is loaded in a chat, just ask naturally; you don't need to repeat the prefix.
+Start a new chat (a newly installed skill usually loads only in a new session), then type `/echo help` (or `$echo help`, depending on your agent). Once the skill is loaded in a chat, just ask naturally; you don't need to repeat the prefix.
 
 If the command isn't recognized, ask your agent: "Read the installed echo skill's SKILL.md and show me my options."
 
@@ -60,6 +60,6 @@ It moves the old skill folder to `echo-backups/`, installs Echo, and keeps using
 
 ## Troubleshooting
 
-- **The plugin install command isn't recognized:** update Claude Code, or use the two-step marketplace commands above.
+- **The plugin install command isn't recognized:** update your agent, or use the two-step marketplace commands above.
 - **Two copies of the skill:** a manual copy in `.claude/skills/echo/` shadows the plugin. Remove one.
 - **The skill can't find your echoes:** tell it where they are ("Use ./echoes for my echoes").

@@ -1,0 +1,18 @@
+{
+  "schema_version": 2,
+  "id": "john-carmack",
+  "name": "John Carmack",
+  "type": "public",
+  "version": 1,
+  "source_policy": "public",
+  "coverage": "Programming and engineering practice from his .plan files (1998-2010) and essays on inlining (2007/2014), static analysis (2011) and functional C++ (2012); product and organizational views from Connect talks (2020-2021) and the 2022 Meta memo; voice from partial transcripts and reports of unscripted interviews (2019-2023). Gaps: Lex Fridman 2022 transcript not obtained, no audio analyzed, little direct evidence on day-to-day team management.",
+  "knowledge": {
+    "default_mode": "their_world",
+    "as_of": "2023-02-02",
+    "cutoff_basis": "Latest dated statement in the source sample is the Dallas Innovates Q&A published 2023-02-02; sources were retrieved 2026-11-30 but later statements were not researched.",
+    "subject_status": "living",
+    "event_cutoff_notes": ".plan dates are statement dates; press articles report talks on or near the publication date; the 2012 FP essay date is inferred from a link post; the debugger tweet is dated only as before June 2016."
+  },
+  "sample": true,
+  "sample_notice": "Sample only. Built once on 2026-11-30 to show what a finished build looks like. Not maintained, not complete, not the person, not endorsed. Create your own in your project for real use."
+}

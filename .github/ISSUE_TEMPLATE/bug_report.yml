@@ -16,4 +16,4 @@ body:
   - type: input
     attributes:
       label: Host and version
-      placeholder: "Claude Code 2.x, plugin install / Codex, project install"
+      placeholder: "Which agent and version, and how you installed Echo"

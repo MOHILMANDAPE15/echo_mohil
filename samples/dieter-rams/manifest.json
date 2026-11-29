@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "id": "dieter-rams",
+  "name": "Dieter Rams",
+  "type": "public",
+  "version": 1,
+  "source_policy": "public",
+  "coverage": {
+    "summary": "Ten principles, 1976 Vitsoe speech, interviews 1989-2022 (German and English), 2024 letter, Braun decisions as self-recounted; strongest on design judgement and consumption critique.",
+    "sources": 16,
+    "claims": 43,
+    "gaps": [
+      "No audio or video watched (documentary Rams not viewed)",
+      "Dezeen, Fast Company, Design Week, AIGA, Goethe-Institut refused fetch; their content snippet-only or absent",
+      "Little direct statement on software, apps or screen interfaces; UI critique is applied from principles",
+      "Most English interview texts have unstated translation status",
+      "No interview after 2022; 2024 letter is authored"
+    ]
+  },
+  "knowledge": {
+    "default_mode": "their_world",
+    "as_of": "2024-07-29",
+    "cutoff_basis": "Latest dated first-person statement in the sample is his 29 July 2024 letter; newest interview is August 2022. He has stepped back from public engagements (Vitsoe 2022).",
+    "subject_status": "living",
+    "event_cutoff_notes": "Wikipedia notes a 2025 award; that is a third-party event, not a statement of his views. Publication dates (e.g. Capsule April 2023, speech transcript 2012) differ from statement dates."
+  },
+  "created_at": "2026-11-30",
+  "sample": true,
+  "sample_notice": "Sample only. Built once on 2026-11-30 to show what a finished build looks like. Not maintained, not complete, not the person, not endorsed. Create your own in your project for real use."
+}

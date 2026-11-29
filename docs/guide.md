@@ -1,6 +1,6 @@
 # Your first Echo
 
-Echo builds transparent AI simulations, not actual people or endorsements. The skill is called `echo`: `/echo` in Claude Code, `$echo` in Codex. If you installed an older version that used `/persona`, see [setup](setup.md) to switch.
+Echo builds transparent AI simulations, not actual people or endorsements. The skill is called `echo`: type `/echo` (or `$echo`, depending on your agent). If you installed an older version that used `/persona`, see [setup](setup.md) to switch.
 
 You describe the perspective you want, refine a draft, then decide when to save and talk. An echo is an AI simulation, not the real person or an endorsement. Fictional echoes are clearly identified as fictional.
 
@@ -8,7 +8,7 @@ If you have not installed the skill, start with [installation](setup.md#start-in
 
 ## Load once, then talk naturally
 
-Select `$echo` in Codex or `/echo` in Claude Code when your host discovers the installed skill. Otherwise, ask the agent to read its installed `SKILL.md`. Once it is loaded in this chat, natural requests need no repeated prefix. Activation does not carry into another chat automatically.
+Select `/echo` (or `$echo`) when your agent discovers the installed skill. Otherwise, ask the agent to read its installed `SKILL.md`. Once it is loaded in this chat, natural requests need no repeated prefix. Activation does not carry into another chat automatically.
 
 Tell the agent to use this project's `echoes` for saved echoes, and the private `chat-state` and `echo-drafts` folders the installer creates beside it. A fresh installation starts with an empty library; names in examples are not automatically imported.
 
@@ -138,7 +138,7 @@ The four primary summaries are **philosophy**, **psychology**, **emotions** and 
 
 Ask the installed agent to explain its available actions now. New behavior requires updating that installed copy; pulling this repository alone does not refresh it. End echo, then ask your agent to review and update only the skill folder while preserving your library, drafts and private state. The installer intentionally refuses to overwrite an existing skill.
 
-Old profiles remain readable by the current skill. [Migration](schema-migration.md) is deliberate, preserves snapshots and does not silently adopt a new profile version. Native Codex invocation was observed in one user trial; Claude Code invocation and universal discovery remain unverified. See [actual evaluation scope](../evaluation/README.md) for what has and has not been tested.
+Old profiles remain readable by the current skill. [Migration](schema-migration.md) is deliberate, preserves snapshots and does not silently adopt a new profile version.
 
 ## A conversation, not an automatic coaching session
 

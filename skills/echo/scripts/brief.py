@@ -100,7 +100,7 @@ def build(echo_dir, with_voice=False):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('echo', help='Path to the echo folder, e.g. echoes/ada-lovelace')
+    p.add_argument('echo', help='Path to the echo folder, e.g. echoes/<slug>')
     p.add_argument('--out', help='Output file (default: echo-briefs/<slug>.md next to the echoes folder)')
     p.add_argument('--with-voice', action='store_true', help='Include a tone section, for writing tasks in their voice')
     a = p.parse_args()

@@ -5,7 +5,7 @@
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-5eead4?style=flat-square"></a>
   <a href="https://github.com/romene-dev/echo/actions/workflows/tests.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/romene-dev/echo/tests.yml?style=flat-square&label=tests"></a>
-  <img alt="Works with Claude Code and Codex" src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-a78bfa?style=flat-square">
+  <img alt="Agent skill" src="https://img.shields.io/badge/agent-skill-a78bfa?style=flat-square">
 </p>
 
 **Echo puts the thinking of the people you admire to work on your own tasks.** Name a great engineer, designer, athlete or founder. Your agent researches their own interviews, writing and decisions, and builds an *echo*: their working principles, the questions they ask, what they reject, and how they talk. Then hand it real work.
@@ -16,7 +16,7 @@
 - A founder **pressure-tests your launch plan**.
 - Their principles **export as a brief** you can drop into CLAUDE.md, a plan, or any other agent.
 
-It works inside Claude Code and Codex, right where you code, plan and research. You can also invent your own character, from a strict code reviewer to an over-the-top hype friend.
+It runs inside your AI coding agent, right where you code, plan and research. You can also invent your own character, from a strict code reviewer to an over-the-top hype friend.
 
 <p align="center">
   <img src="assets/demo.svg" alt="Four echoes: John Carmack reviewing code, Dieter Rams critiquing a settings screen, Ada Lovelace in conversation, and a custom hype-friend echo" width="100%">
@@ -39,7 +39,7 @@ Same echoes, same tasks, judged blind (1 to 5) against an earlier version of the
 
 ## Install
 
-**Claude Code** (one command):
+**Plugin install** (one command):
 
 ```text
 /plugin install echo --marketplace romene-dev/echo
@@ -48,23 +48,23 @@ Same echoes, same tasks, judged blind (1 to 5) against an earlier version of the
 <details>
 <summary>Other ways to install</summary>
 
-**Claude Code, two steps:**
+**Plugin install, two steps:**
 
 ```text
 /plugin marketplace add romene-dev/echo
 /plugin install echo@echo
 ```
 
-**Into one project** (Claude Code or Codex). This copies the skill into the project and creates the folders your echoes live in:
+**Into one project.** This copies the skill into the project and creates the folders your echoes live in:
 
 ```bash
 git clone https://github.com/romene-dev/echo.git
 python3 echo/scripts/install_project.py --host claude --project /path/to/your/project
 ```
 
-Use `--host codex` for Codex. Requires Python 3.10+.
+Use `--host codex` if your agent reads skills from `.agents/skills/`. Requires Python 3.10+.
 
-**Codex skill installer:**
+**Skill installer:**
 
 ```text
 $skill-installer install https://github.com/romene-dev/echo/tree/main/skills/echo
@@ -74,9 +74,18 @@ Restart your agent after installing so it picks up the skill. Upgrading from an 
 
 </details>
 
+## Ready-made briefs
+
+Don't want to install anything yet? Copy a brief into your CLAUDE.md, AGENTS.md or any agent's instructions:
+
+- [Code like John Carmack](briefs/john-carmack.md): explicit state, measure before optimizing, no platforms for imaginary requirements.
+- [Design like Dieter Rams](briefs/dieter-rams.md): as little design as possible, honest, self-explaining products.
+
+Each is generated from a sample echo with `brief.py`, with sources listed. Make your own with "[Name]'s principles as a brief".
+
 ## Use
 
-Type `/echo` (or `$echo` in Codex), then just ask:
+Type `/echo` (or `$echo`, depending on your agent), then just ask:
 
 ```text
 Create an echo of Dieter Rams
@@ -132,7 +141,7 @@ Want to see a finished one first? The [samples](samples/README.md) folder shows 
 
 ## Learn more
 
-[Beginner guide](docs/guide.md) · [Results](docs/results.md) · [Setup and upgrading](docs/setup.md) · [Specification](docs/specification.md) · [Testing](docs/verification.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+[Beginner guide](docs/guide.md) · [Results](docs/results.md) · [Setup and upgrading](docs/setup.md) · [Testing](docs/verification.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
 ## License
 
