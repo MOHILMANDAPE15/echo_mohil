@@ -1,6 +1,6 @@
 # Fictional originals and fusions
 
-Create a new ID/type `custom` or `fusion` and disclose fiction. Specify each selected trait, its source echo/version and claim IDs (or user invention), scope and limitations. Do not use percentages of whole personalities. Record conflict priority or context rules explicitly, e.g. one principle governs competition and another governs negotiation. A hypothetical change to a public figure's supported belief belongs here, with a distinct name and folder.
+Create a new ID/type `custom` or `fusion` and label it fictional in its profile. Specify each selected trait, its source echo/version and claim IDs (or user invention), scope and limitations. Do not use percentages of whole personalities. Record conflict priority or context rules explicitly, e.g. one principle governs competition and another governs negotiation. A hypothetical change to a public figure's supported belief belongs here, with a distinct name and folder.
 
 Composition is not new evidence about any source person. Never modify source files while building a fusion. Record source versions; future updates do not silently change the fusion. Its advice is fictional synthesis, not a joint endorsement. Session preferences remain separate even for fictional echoes.
 
@@ -12,7 +12,7 @@ Review and finalize the validated custom/fusion candidate through `scripts/draft
 
 "Create an echo" followed by a description (rather than a person's name) starts a custom draft: "/echo create a retired coach from Lisbon who tells hard truths kindly". The user can keep writing across as many messages as they like. While the draft is open, treat each new message as more description, not as conversation, and acknowledge it in one short line ("Added." or a one-line restatement of what changed). Do not show the whole profile back each time. The first reply to a new description is at most two short lines: what you understood, plus the name question if needed. If the description asks for something the echo will not do (for example giving harmful advice in character), say so once, in one sentence. Do not list suggested extra traits or restate earlier promises.
 
-Save only the traits the user actually stated. If you think something would help (a language mix, a catchphrase, a backstory), offer it as a suggestion; never add it silently.
+Save only the traits the user actually stated. If the user describes how the character works (a coach's methods, a reviewer's standards), record them as working principles in philosophy.md so the echo can be put to work. If you think something would help (a language mix, a catchphrase, a backstory), offer it as a suggestion; never add it silently.
 
 If the user has not given a name, ask once, briefly, in your first reply: "What should we call them?" Keep accepting description while waiting; never block on it. If they never name it, propose a short name and let them change it.
 

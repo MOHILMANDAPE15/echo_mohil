@@ -1,11 +1,13 @@
 {
   "name": "echo",
-  "owner": { "name": "romene-dev" },
+  "owner": {
+    "name": "romene-dev"
+  },
   "plugins": [
     {
       "name": "echo",
       "source": "./",
-      "description": "Evidence-grounded AI simulations of public figures or invented characters that speak the way the person actually speaks.",
+      "description": "Put the best minds to work on yours: evidence-grounded echoes of great engineers, designers, athletes and founders that review your code and designs, plan, coach, and export their principles as briefs for other agents.",
       "version": "1.0.0"
     }
   ]

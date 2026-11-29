@@ -97,6 +97,41 @@ def interpret(text, library, active=False, drafts=None):
     if n in ('return to their world', 'back to their world', 'their world', 'go back to their world'):
         return {'action': 'their-world'}
 
+    # Work: put a saved echo's principles to use on the user's task.
+    brief = (re.fullmatch(r'(?:export|give me|make|create|generate|get|write)\s+(?:me\s+)?(?:a\s+)?(?:brief|playbook|principles)\s+(?:of|for|from|on)\s+(.+?)', clean, re.I)
+             or re.fullmatch(r'(?:export\s+|give me\s+|show me\s+|get\s+)?(.+?)[\'’]s?\s+(?:working\s+)?(?:principles|playbook|brief)(?:\s+as\s+a\s+brief)?(?:\s+for\s+my\s+agents)?', clean, re.I)
+             or re.fullmatch(r'export\s+(.+?)(?:\s+(?:for my agents|as a brief))', clean, re.I))
+    if brief:
+        found = resolve(brief.group(1), items)
+        if len(found) == 1:
+            return {'action': 'brief', 'persona_id': found[0]['id'], 'name': found[0]['name'], 'executes_tools': False,
+                    'next_step': 'Run brief.py on the echo; reply in one line with where the brief is and how to use it.'}
+        if len(found) > 1:
+            return {'action': 'clarify', 'target': brief.group(1), 'candidates': found}
+    panel = re.fullmatch(r'(?:get\s+|ask for\s+)?(?:feedback|reviews?|opinions?|thoughts)\s+from\s+(.+?)(?:\s+(?:on|about)\s+(.+))?', clean, re.I)
+    if panel:
+        names = [x.strip() for x in re.split(r'\s*,\s*|\s+and\s+', panel.group(1)) if x.strip()]
+        found = [resolve(x, items) for x in names]
+        if len(names) > 1 and all(len(f) == 1 for f in found):
+            return {'action': 'panel', 'echoes': [f[0] for f in found], 'task': panel.group(2), 'executes_tools': False,
+                    'next_step': 'Consult each echo separately and present each view, then agreements and disagreements. Active echo unchanged.'}
+    work = (re.fullmatch(r'ask\s+(.+?)\s+to\s+(review|check|critique|look at|plan|design|write|fix|improve|refactor|coach|help(?: me)?(?: with)?)\b\s*(.*)', clean, re.I)
+            or re.fullmatch(r'how\s+would\s+(.+?)\s+(approach|plan|design|write|build|handle|do|fix|structure|review|solve|improve|simplify)\b\s*(.*)', clean, re.I)
+            or re.fullmatch(r'what\s+would\s+(.+?)\s+(say|think)\s+(?:about|of)\s+(.+)', clean, re.I))
+    if work and not re.match(r'(?:me|us|you|him|her|them|it|my|our|your)\b', work.group(1), re.I):
+        found = resolve(work.group(1), items)
+        verb = work.group(2).casefold()
+        mode = 'review' if verb in ('review', 'check', 'critique', 'look at', 'say', 'think') else ('coach' if verb.startswith(('coach', 'help')) else 'do')
+        if len(found) == 1:
+            return {'action': 'work', 'mode': mode, 'persona_id': found[0]['id'], 'name': found[0]['name'], 'task': work.group(3) or None,
+                    'executes_tools': False, 'next_step': 'Activate the echo and do the task per references/work.md.'}
+        if len(found) > 1:
+            return {'action': 'clarify', 'target': work.group(1), 'candidates': found}
+        if prefixed:
+            return {'action': 'missing', 'target': work.group(1), 'requires_creation_consent': True, 'question': MISSING_QUESTION,
+                    'next_step': 'After creation, run the original work request.'}
+        return {'action': 'conversation'}
+
     # Custom and fusion creation start a fictional draft, never public research.
     custom = re.fullmatch(r'(?:create|make|build|design)\s+(?:an?\s+|my\s+(?:own\s+)?)?(?:new\s+)?'
                           r'(custom|fictional|original|fusion)\s+(?:fictional\s+|custom\s+)?(?:' + NOUN + r'|character)'

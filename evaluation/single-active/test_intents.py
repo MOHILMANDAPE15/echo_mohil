@@ -150,6 +150,25 @@ class IntentTests(unittest.TestCase):
   r=lib.delete(self.root,'morgan-vale',states,'this-chat');self.assertEqual(r['action'],'confirm_needed')
   self.assertTrue((self.root/'morgan-vale').exists())
   self.assertEqual(lib.delete(self.root,'morgan-vale',states,'other-chat')['action'],'delete')  # only this chat uses it
+ def test_work_requests_route_to_the_named_echo(self):
+  cases=[('Ask Morgan Vale to review this function','review'),('ask Morgan to check my pull request','review'),
+         ('How would Morgan Vale plan the migration?','do'),('how would Morgan simplify this settings page','do'),
+         ('What would Morgan Vale say about this screen?','review'),('Ask Morgan Vale to coach me on my sprint start','coach')]
+  for text,mode in cases:
+   with self.subTest(text=text):
+    r=i.interpret(text,self.root);self.assertEqual((r['action'],r['persona_id'],r['mode']),('work','morgan-vale',mode))
+  # Contrast: ordinary sentences with the same shape stay conversation.
+  for text in ['Ask my manager to review the doc','ask them to check it','How would you plan this?','What would it cost?','ask Ada Lovelace to review this']:
+   with self.subTest(text=text):self.assertEqual(i.interpret(text,self.root,active=True)['action'],'conversation')
+  self.assertEqual(i.interpret('/echo ask Ada Lovelace to review this',self.root)['action'],'missing')
+  self.assertEqual(i.interpret('Ask Vale to review this',self.root)['action'],'clarify')
+ def test_brief_and_panel(self):
+  for text in ["Morgan Vale's principles as a brief","export Morgan Vale for my agents","Give me a brief of Morgan Vale","Morgan's playbook"]:
+   with self.subTest(text=text):
+    r=i.interpret(text,self.root);self.assertEqual((r['action'],r['persona_id']),('brief','morgan-vale'))
+  r=i.interpret('Get feedback from Morgan Vale and Taylor Vale on this design',self.root)
+  self.assertEqual((r['action'],[e['id'] for e in r['echoes']],r['task']),('panel',['morgan-vale','taylor-vale'],'this design'))
+  self.assertNotEqual(i.interpret('get feedback from the team',self.root,active=True)['action'],'panel')
  def test_same_target_preserves_preferences_context_and_pin(self):
   state={'active':None,'adaptations':{},'user_context':'launch Monday'}
   s.transition(state,'start',self.root,'morgan-vale');s.transition(state,'prefer',self.root,key='length',value='short')

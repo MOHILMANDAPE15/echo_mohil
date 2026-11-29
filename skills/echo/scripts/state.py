@@ -111,9 +111,9 @@ def main():
     if a.utterance is not None:
         from intent import interpret
         decision = interpret(a.utterance, library, active=bool(state.get('active')), drafts=a.drafts)
-        if decision['action'] not in ('start', 'end', 'show', 'modernize', 'their-world'):
+        if decision['action'] not in ('start', 'work', 'end', 'show', 'modernize', 'their-world'):
             print(json.dumps({'state': state, 'decision': decision, 'knowledge': knowledge_status(state,library)}, indent=2)); return
-        a.action = decision['action']; a.persona = decision.get('persona_id')
+        a.action = 'start' if decision['action'] == 'work' else decision['action']; a.persona = decision.get('persona_id')
     if a.action is None: p.error('action or --utterance required')
     resolved = transition(state, a.action, library, a.persona, a.key, a.value)
     if a.action not in ('show', 'resolve'):

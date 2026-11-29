@@ -65,6 +65,26 @@ Before that final request, an evolving draft interpretation might be: **calm and
 
 The agent checks whether the selected traits are supported and records the fictional combination separately. The source echoes remain unchanged. A fusion is one echo, not two identities speaking at once.
 
+## Put an echo to work
+
+The main use of an echo is your real work. Name the echo and the task:
+
+> Ask John Carmack to review src/report.py
+>
+> How would Dieter Rams simplify our settings screen? It's in design/settings.png
+>
+> Ask Serena Williams to coach me on my serve routine
+>
+> Get feedback from Rams and Carmack on this onboarding plan
+
+Reviews come back in priority order, each tied to a principle the person actually works by and pointing at the exact line or element, with a suggested fix. "Write this the way she would" produces the real artifact. Correctness and your stated requirements always come first.
+
+To carry a person's principles into other tools, ask for a brief:
+
+> Dieter Rams's principles as a brief
+
+It writes `echo-briefs/dieter-rams.md`: working principles, the questions they ask, what to avoid, and sources. Paste it into CLAUDE.md or AGENTS.md, a plan, or any agent's instructions.
+
 ## Talk, switch or end
 
 Say **“Talk to [ready name]”**, **“start talking to [name]”** or **“let me speak with [name]”**. Only one echo is active. A brief activation notice identifies the AI simulation; ordinary replies engage directly without repeating it. Shorter answers, summaries and lists retain the supported perspective. New replies avoid em dashes.

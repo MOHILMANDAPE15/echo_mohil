@@ -1,10 +1,20 @@
 {
   "name": "echo",
-  "description": "Create and talk to echoes: evidence-grounded AI simulations of public figures, or characters you invent, that speak the way the person actually speaks.",
+  "description": "Put the best minds to work on yours: evidence-grounded echoes of great engineers, designers, athletes and founders that review your code and designs, plan, coach, and export their principles as briefs for other agents.",
   "version": "1.0.0",
-  "author": { "name": "romene-dev" },
+  "author": {
+    "name": "romene-dev"
+  },
   "homepage": "https://github.com/romene-dev/echo",
   "repository": "https://github.com/romene-dev/echo",
   "license": "MIT",
-  "keywords": ["skill", "persona", "simulation", "roleplay", "research", "conversation"]
+  "keywords": [
+    "skill",
+    "code-review",
+    "design-review",
+    "mentor",
+    "principles",
+    "persona",
+    "agents"
+  ]
 }
