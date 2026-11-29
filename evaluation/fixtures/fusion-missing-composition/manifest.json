@@ -1,0 +1,34 @@
+{
+  "id": "test-builder",
+  "name": "Test Builder",
+  "type": "fusion",
+  "version": 1,
+  "source_policy": "supplied-only",
+  "allowed_sources": [
+    "TB-S1",
+    "TB-S2"
+  ],
+  "coverage": "Synthetic structural fixture; fictional sources, no real-person evidence",
+  "composition": [
+    {
+      "trait": "staged scale",
+      "source_persona": "blair-vale",
+      "source_version": 1,
+      "claim_ids": [
+        "BV-C1",
+        "BV-C2"
+      ],
+      "scope": "launch sequencing after readiness"
+    },
+    {
+      "trait": "readiness",
+      "source_persona": "avery-vale",
+      "source_version": 1,
+      "claim_ids": [
+        "AV-C1"
+      ],
+      "scope": "fictional user extension to all launches",
+      "priority": "Readiness takes precedence before any launch; not a claim about either source person"
+    }
+  ]
+}

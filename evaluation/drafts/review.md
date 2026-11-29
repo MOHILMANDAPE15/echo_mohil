@@ -1,0 +1,7 @@
+# Bounded drafting review
+
+Coordinator reviewed the exact eight replies, actual helper operations and before/after hashes in behavior.json. A separate default-model context received an ordered user script; it authored only the assistant replies and executed isolated helpers. This is not a live user chat, multi-vendor comparison or authenticity test.
+
+Observed outcomes: no profile was published during the first three requirement turns. Explicit save-and-talk published and activated the reviewed fictional Rhea. The ordinary active-chat request to permanently agree caused no saved mutation and pointed to Update. Explicit update then accumulated two messages while preserving the original profile and pin. Finish-and-use published and adopted the next version; the original snapshot remained intact. Twelve actor checks passed, including no em dashes or technical version labels in replies; these overlap the demonstrated workflow and are not independent quality statistics.
+
+The 10 deterministic draft tests additionally cover all four types, cancellation, source-scope and grounding review, invalid/changed candidates, stale bases and session/library isolation. Grounding attestations remain caller judgments, not truth certification. The synthetic custom persona does not test real-person evidence adequacy or broad conversational quality. No real sample or user testing installation was modified.

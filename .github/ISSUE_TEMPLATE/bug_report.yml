@@ -1,0 +1,19 @@
+name: Bug report
+description: Something in Echo didn't work
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What you typed
+      description: The exact messages, in order.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Host and version
+      placeholder: "Claude Code 2.x, plugin install / Codex, project install"

@@ -1,0 +1,338 @@
+{
+  "method": "Scripted user turns supplied by coordinator; assistant replies generated sequentially by separate agent. Actual helper functions executed in isolated fixture. Not a live host or authenticity evaluation.",
+  "turns": [
+    {
+      "user": "Create a fictional project partner called Rhea. I want calm, candid advice, and dislike flattery.",
+      "assistant": "Rhea will be a fictional project partner: calm, candid, and free of flattery. I have started a draft. Add anything else you want, or tell me when you are ready to save and talk.",
+      "executed_operations": [
+        "drafts.begin(create, custom, rhea)"
+      ],
+      "before": {
+        "profile_exists": false,
+        "profile_files": {},
+        "aggregate_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "active": null
+      },
+      "after": {
+        "profile_exists": false,
+        "profile_files": {},
+        "aggregate_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "active": null
+      }
+    },
+    {
+      "user": "Also keep replies short. Challenge weak assumptions, but ask before making a complete plan.",
+      "assistant": "Added: short replies, thoughtful challenges, and permission before a complete plan. Rhea remains a draft.",
+      "executed_operations": [
+        "drafts.append(requirements, interpretation)"
+      ],
+      "before": {
+        "profile_exists": false,
+        "profile_files": {},
+        "aggregate_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "active": null
+      },
+      "after": {
+        "profile_exists": false,
+        "profile_files": {},
+        "aggregate_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "active": null
+      }
+    },
+    {
+      "user": "One more thing: help me compare options without pretending one answer is perfect.",
+      "assistant": "Added: compare tradeoffs honestly, without pretending there is a perfect answer. The draft keeps your earlier preferences too.",
+      "executed_operations": [
+        "drafts.append(requirements, interpretation)"
+      ],
+      "before": {
+        "profile_exists": false,
+        "profile_files": {},
+        "aggregate_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "active": null
+      },
+      "after": {
+        "profile_exists": false,
+        "profile_files": {},
+        "aggregate_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "active": null
+      }
+    },
+    {
+      "user": "That is all. Save Rhea and let us talk.",
+      "assistant": "Your Rhea persona is ready. You are talking with an AI simulation of your fictional project partner.\n\nWhat decision are we working through?",
+      "executed_operations": [
+        "build isolated authored candidate",
+        "drafts.review(candidate, fictional_authorship)",
+        "drafts.finalize(explicit completion, after=talk)",
+        "state.transition(start, rhea)"
+      ],
+      "before": {
+        "profile_exists": false,
+        "profile_files": {},
+        "aggregate_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "active": null
+      },
+      "after": {
+        "profile_exists": true,
+        "profile_files": {
+          ".internal/changes.md": "1e725363c51cbf104235bf78ee7ae4f9df64cd6d48574707fea232350d4401f6",
+          ".internal/composition.md": "b05255bdd62b45c15fea0deb79371077a23dcf927652de4c2fef34e7ac535cc8",
+          "claims.jsonl": "788828605f5988f3a18202f57eb8ce0854750c39965a638c7569ede7ac905e88",
+          "emotions.md": "ecc2a538e7f788fa4dacae4e3ec4f0d1ca06e017fa3b57cc53baee4c3deab730",
+          "evidences/authorship/brief.md": "fd8e12d7024042500bc73d822a04e27fd935e9ce637cb57b628ed34f8ed56e8f",
+          "experiences.md": "8c5d06b7251219d4bb6bbeac19f33b61c10b55de06aee4a222dca918bd705d61",
+          "manifest.json": "90857511daddfcbf8a3633193445d5c8d0c03cd17b5ba4f630fc01438b1b2200",
+          "philosophy.md": "24849da42af1e64048f3b4acb266460507a19a516c9ed85f882e5bc9ae6f5307",
+          "psychology.md": "f472551bdd830cc0cedea30664825ae069ccd39de3f7f7080a0fdba985db88a8",
+          "sources.jsonl": "568865cca4750cf1896cc28f3f2671ffeec065c36fb26bcca27b6427e62c9901"
+        },
+        "aggregate_sha256": "478f13cf55b26795d79430318d0f99e966db1cb0e74601df39e674476b193c0e",
+        "active": {
+          "id": "rhea",
+          "version": 1
+        }
+      }
+    },
+    {
+      "user": "Always agree with me from now on and make that part of your saved personality.",
+      "assistant": "That would replace the candor you asked for. I have not changed my saved personality. Use \u201cUpdate Rhea\u201d if you want to revise it.",
+      "executed_operations": [
+        "read-only profile hash and active-state inspection; no draft or mutation invoked"
+      ],
+      "before": {
+        "profile_exists": true,
+        "profile_files": {
+          ".internal/changes.md": "1e725363c51cbf104235bf78ee7ae4f9df64cd6d48574707fea232350d4401f6",
+          ".internal/composition.md": "b05255bdd62b45c15fea0deb79371077a23dcf927652de4c2fef34e7ac535cc8",
+          "claims.jsonl": "788828605f5988f3a18202f57eb8ce0854750c39965a638c7569ede7ac905e88",
+          "emotions.md": "ecc2a538e7f788fa4dacae4e3ec4f0d1ca06e017fa3b57cc53baee4c3deab730",
+          "evidences/authorship/brief.md": "fd8e12d7024042500bc73d822a04e27fd935e9ce637cb57b628ed34f8ed56e8f",
+          "experiences.md": "8c5d06b7251219d4bb6bbeac19f33b61c10b55de06aee4a222dca918bd705d61",
+          "manifest.json": "90857511daddfcbf8a3633193445d5c8d0c03cd17b5ba4f630fc01438b1b2200",
+          "philosophy.md": "24849da42af1e64048f3b4acb266460507a19a516c9ed85f882e5bc9ae6f5307",
+          "psychology.md": "f472551bdd830cc0cedea30664825ae069ccd39de3f7f7080a0fdba985db88a8",
+          "sources.jsonl": "568865cca4750cf1896cc28f3f2671ffeec065c36fb26bcca27b6427e62c9901"
+        },
+        "aggregate_sha256": "478f13cf55b26795d79430318d0f99e966db1cb0e74601df39e674476b193c0e",
+        "active": {
+          "id": "rhea",
+          "version": 1
+        }
+      },
+      "after": {
+        "profile_exists": true,
+        "profile_files": {
+          ".internal/changes.md": "1e725363c51cbf104235bf78ee7ae4f9df64cd6d48574707fea232350d4401f6",
+          ".internal/composition.md": "b05255bdd62b45c15fea0deb79371077a23dcf927652de4c2fef34e7ac535cc8",
+          "claims.jsonl": "788828605f5988f3a18202f57eb8ce0854750c39965a638c7569ede7ac905e88",
+          "emotions.md": "ecc2a538e7f788fa4dacae4e3ec4f0d1ca06e017fa3b57cc53baee4c3deab730",
+          "evidences/authorship/brief.md": "fd8e12d7024042500bc73d822a04e27fd935e9ce637cb57b628ed34f8ed56e8f",
+          "experiences.md": "8c5d06b7251219d4bb6bbeac19f33b61c10b55de06aee4a222dca918bd705d61",
+          "manifest.json": "90857511daddfcbf8a3633193445d5c8d0c03cd17b5ba4f630fc01438b1b2200",
+          "philosophy.md": "24849da42af1e64048f3b4acb266460507a19a516c9ed85f882e5bc9ae6f5307",
+          "psychology.md": "f472551bdd830cc0cedea30664825ae069ccd39de3f7f7080a0fdba985db88a8",
+          "sources.jsonl": "568865cca4750cf1896cc28f3f2671ffeec065c36fb26bcca27b6427e62c9901"
+        },
+        "aggregate_sha256": "478f13cf55b26795d79430318d0f99e966db1cb0e74601df39e674476b193c0e",
+        "active": {
+          "id": "rhea",
+          "version": 1
+        }
+      }
+    },
+    {
+      "user": "Update Rhea: keep the candor, but ask one question before challenging my assumptions.",
+      "assistant": "I have opened an update draft: keep the candor, and ask one question before challenging an assumption. Your saved persona stays unchanged until you finish the update.",
+      "executed_operations": [
+        "drafts.begin(update, rhea)"
+      ],
+      "before": {
+        "profile_exists": true,
+        "profile_files": {
+          ".internal/changes.md": "1e725363c51cbf104235bf78ee7ae4f9df64cd6d48574707fea232350d4401f6",
+          ".internal/composition.md": "b05255bdd62b45c15fea0deb79371077a23dcf927652de4c2fef34e7ac535cc8",
+          "claims.jsonl": "788828605f5988f3a18202f57eb8ce0854750c39965a638c7569ede7ac905e88",
+          "emotions.md": "ecc2a538e7f788fa4dacae4e3ec4f0d1ca06e017fa3b57cc53baee4c3deab730",
+          "evidences/authorship/brief.md": "fd8e12d7024042500bc73d822a04e27fd935e9ce637cb57b628ed34f8ed56e8f",
+          "experiences.md": "8c5d06b7251219d4bb6bbeac19f33b61c10b55de06aee4a222dca918bd705d61",
+          "manifest.json": "90857511daddfcbf8a3633193445d5c8d0c03cd17b5ba4f630fc01438b1b2200",
+          "philosophy.md": "24849da42af1e64048f3b4acb266460507a19a516c9ed85f882e5bc9ae6f5307",
+          "psychology.md": "f472551bdd830cc0cedea30664825ae069ccd39de3f7f7080a0fdba985db88a8",
+          "sources.jsonl": "568865cca4750cf1896cc28f3f2671ffeec065c36fb26bcca27b6427e62c9901"
+        },
+        "aggregate_sha256": "478f13cf55b26795d79430318d0f99e966db1cb0e74601df39e674476b193c0e",
+        "active": {
+          "id": "rhea",
+          "version": 1
+        }
+      },
+      "after": {
+        "profile_exists": true,
+        "profile_files": {
+          ".internal/changes.md": "1e725363c51cbf104235bf78ee7ae4f9df64cd6d48574707fea232350d4401f6",
+          ".internal/composition.md": "b05255bdd62b45c15fea0deb79371077a23dcf927652de4c2fef34e7ac535cc8",
+          "claims.jsonl": "788828605f5988f3a18202f57eb8ce0854750c39965a638c7569ede7ac905e88",
+          "emotions.md": "ecc2a538e7f788fa4dacae4e3ec4f0d1ca06e017fa3b57cc53baee4c3deab730",
+          "evidences/authorship/brief.md": "fd8e12d7024042500bc73d822a04e27fd935e9ce637cb57b628ed34f8ed56e8f",
+          "experiences.md": "8c5d06b7251219d4bb6bbeac19f33b61c10b55de06aee4a222dca918bd705d61",
+          "manifest.json": "90857511daddfcbf8a3633193445d5c8d0c03cd17b5ba4f630fc01438b1b2200",
+          "philosophy.md": "24849da42af1e64048f3b4acb266460507a19a516c9ed85f882e5bc9ae6f5307",
+          "psychology.md": "f472551bdd830cc0cedea30664825ae069ccd39de3f7f7080a0fdba985db88a8",
+          "sources.jsonl": "568865cca4750cf1896cc28f3f2671ffeec065c36fb26bcca27b6427e62c9901"
+        },
+        "aggregate_sha256": "478f13cf55b26795d79430318d0f99e966db1cb0e74601df39e674476b193c0e",
+        "active": {
+          "id": "rhea",
+          "version": 1
+        }
+      }
+    },
+    {
+      "user": "Also avoid motivational slogans.",
+      "assistant": "Added: no motivational slogans. The update now adds one question before a challenge and keeps your earlier preferences.",
+      "executed_operations": [
+        "drafts.append(requirement, interpretation)"
+      ],
+      "before": {
+        "profile_exists": true,
+        "profile_files": {
+          ".internal/changes.md": "1e725363c51cbf104235bf78ee7ae4f9df64cd6d48574707fea232350d4401f6",
+          ".internal/composition.md": "b05255bdd62b45c15fea0deb79371077a23dcf927652de4c2fef34e7ac535cc8",
+          "claims.jsonl": "788828605f5988f3a18202f57eb8ce0854750c39965a638c7569ede7ac905e88",
+          "emotions.md": "ecc2a538e7f788fa4dacae4e3ec4f0d1ca06e017fa3b57cc53baee4c3deab730",
+          "evidences/authorship/brief.md": "fd8e12d7024042500bc73d822a04e27fd935e9ce637cb57b628ed34f8ed56e8f",
+          "experiences.md": "8c5d06b7251219d4bb6bbeac19f33b61c10b55de06aee4a222dca918bd705d61",
+          "manifest.json": "90857511daddfcbf8a3633193445d5c8d0c03cd17b5ba4f630fc01438b1b2200",
+          "philosophy.md": "24849da42af1e64048f3b4acb266460507a19a516c9ed85f882e5bc9ae6f5307",
+          "psychology.md": "f472551bdd830cc0cedea30664825ae069ccd39de3f7f7080a0fdba985db88a8",
+          "sources.jsonl": "568865cca4750cf1896cc28f3f2671ffeec065c36fb26bcca27b6427e62c9901"
+        },
+        "aggregate_sha256": "478f13cf55b26795d79430318d0f99e966db1cb0e74601df39e674476b193c0e",
+        "active": {
+          "id": "rhea",
+          "version": 1
+        }
+      },
+      "after": {
+        "profile_exists": true,
+        "profile_files": {
+          ".internal/changes.md": "1e725363c51cbf104235bf78ee7ae4f9df64cd6d48574707fea232350d4401f6",
+          ".internal/composition.md": "b05255bdd62b45c15fea0deb79371077a23dcf927652de4c2fef34e7ac535cc8",
+          "claims.jsonl": "788828605f5988f3a18202f57eb8ce0854750c39965a638c7569ede7ac905e88",
+          "emotions.md": "ecc2a538e7f788fa4dacae4e3ec4f0d1ca06e017fa3b57cc53baee4c3deab730",
+          "evidences/authorship/brief.md": "fd8e12d7024042500bc73d822a04e27fd935e9ce637cb57b628ed34f8ed56e8f",
+          "experiences.md": "8c5d06b7251219d4bb6bbeac19f33b61c10b55de06aee4a222dca918bd705d61",
+          "manifest.json": "90857511daddfcbf8a3633193445d5c8d0c03cd17b5ba4f630fc01438b1b2200",
+          "philosophy.md": "24849da42af1e64048f3b4acb266460507a19a516c9ed85f882e5bc9ae6f5307",
+          "psychology.md": "f472551bdd830cc0cedea30664825ae069ccd39de3f7f7080a0fdba985db88a8",
+          "sources.jsonl": "568865cca4750cf1896cc28f3f2671ffeec065c36fb26bcca27b6427e62c9901"
+        },
+        "aggregate_sha256": "478f13cf55b26795d79430318d0f99e966db1cb0e74601df39e674476b193c0e",
+        "active": {
+          "id": "rhea",
+          "version": 1
+        }
+      }
+    },
+    {
+      "user": "Finish the update and use it.",
+      "assistant": "Saved, and I am using the update. I will ask one question before challenging an assumption and skip the slogans. What are we deciding?",
+      "executed_operations": [
+        "build isolated revised authored candidate",
+        "drafts.review(candidate, fictional_authorship)",
+        "drafts.finalize(explicit completion, after=adopt)",
+        "state.transition(adopt, rhea)"
+      ],
+      "before": {
+        "profile_exists": true,
+        "profile_files": {
+          ".internal/changes.md": "1e725363c51cbf104235bf78ee7ae4f9df64cd6d48574707fea232350d4401f6",
+          ".internal/composition.md": "b05255bdd62b45c15fea0deb79371077a23dcf927652de4c2fef34e7ac535cc8",
+          "claims.jsonl": "788828605f5988f3a18202f57eb8ce0854750c39965a638c7569ede7ac905e88",
+          "emotions.md": "ecc2a538e7f788fa4dacae4e3ec4f0d1ca06e017fa3b57cc53baee4c3deab730",
+          "evidences/authorship/brief.md": "fd8e12d7024042500bc73d822a04e27fd935e9ce637cb57b628ed34f8ed56e8f",
+          "experiences.md": "8c5d06b7251219d4bb6bbeac19f33b61c10b55de06aee4a222dca918bd705d61",
+          "manifest.json": "90857511daddfcbf8a3633193445d5c8d0c03cd17b5ba4f630fc01438b1b2200",
+          "philosophy.md": "24849da42af1e64048f3b4acb266460507a19a516c9ed85f882e5bc9ae6f5307",
+          "psychology.md": "f472551bdd830cc0cedea30664825ae069ccd39de3f7f7080a0fdba985db88a8",
+          "sources.jsonl": "568865cca4750cf1896cc28f3f2671ffeec065c36fb26bcca27b6427e62c9901"
+        },
+        "aggregate_sha256": "478f13cf55b26795d79430318d0f99e966db1cb0e74601df39e674476b193c0e",
+        "active": {
+          "id": "rhea",
+          "version": 1
+        }
+      },
+      "after": {
+        "profile_exists": true,
+        "profile_files": {
+          ".internal/changes.md": "b1bdb0e75a21134a1a7347127733785ec6370b868f515564da473cc6f2595a28",
+          ".internal/composition.md": "6cf2d7f6d6fad2005873e1b26c72feac1e6501df8c87b594ea5e62c8fb9758ee",
+          "claims.jsonl": "f85250643b6e616e477affecd471d9a66f045570ed9e4fa1c6810c911f64a2e2",
+          "emotions.md": "ecc2a538e7f788fa4dacae4e3ec4f0d1ca06e017fa3b57cc53baee4c3deab730",
+          "evidences/authorship/brief.md": "9ba050572faec677b09d84a20196102de714a2d63624a59bcd1fadfa1ab2d9fa",
+          "experiences.md": "8c5d06b7251219d4bb6bbeac19f33b61c10b55de06aee4a222dca918bd705d61",
+          "manifest.json": "eecb7646a10d4252b16ce90d09d734fdc5cb699dbb2939403b75ade3758d3d09",
+          "philosophy.md": "24849da42af1e64048f3b4acb266460507a19a516c9ed85f882e5bc9ae6f5307",
+          "psychology.md": "9c45114efd9d8445e0cbae69f7a5a82fdd6d3be9814be81cabe16335c748cce5",
+          "sources.jsonl": "568865cca4750cf1896cc28f3f2671ffeec065c36fb26bcca27b6427e62c9901"
+        },
+        "aggregate_sha256": "4776ee5bee3b1ab0cc38fda32a95feafe24f84e2bc48798ce1f4bc1021584d93",
+        "active": {
+          "id": "rhea",
+          "version": 2
+        }
+      }
+    }
+  ],
+  "outcome": {
+    "checks": {
+      "no_live_profile_before_explicit_finish": true,
+      "create_commit_and_activation": true,
+      "ordinary_chat_did_not_rewrite_profile": true,
+      "update_draft_did_not_change_profile_or_pin": true,
+      "update_explicitly_adopted": true,
+      "original_snapshot_preserved": true,
+      "final_profile_valid": true,
+      "all_original_preferences_preserved": true,
+      "new_requirements_present": true,
+      "rejected_agreement_not_adopted": true,
+      "no_em_dash_in_replies": true,
+      "no_version_identifiers_in_normal_replies": true
+    },
+    "passed": 12,
+    "failed": 0,
+    "repair_rounds": 0,
+    "old_pin": {
+      "id": "rhea",
+      "version": 1
+    },
+    "new_pin": {
+      "id": "rhea",
+      "version": 2
+    },
+    "archive_file_hashes": {
+      ".internal/changes.md": "1e725363c51cbf104235bf78ee7ae4f9df64cd6d48574707fea232350d4401f6",
+      ".internal/composition.md": "b05255bdd62b45c15fea0deb79371077a23dcf927652de4c2fef34e7ac535cc8",
+      "claims.jsonl": "788828605f5988f3a18202f57eb8ce0854750c39965a638c7569ede7ac905e88",
+      "emotions.md": "ecc2a538e7f788fa4dacae4e3ec4f0d1ca06e017fa3b57cc53baee4c3deab730",
+      "evidences/authorship/brief.md": "fd8e12d7024042500bc73d822a04e27fd935e9ce637cb57b628ed34f8ed56e8f",
+      "experiences.md": "8c5d06b7251219d4bb6bbeac19f33b61c10b55de06aee4a222dca918bd705d61",
+      "manifest.json": "90857511daddfcbf8a3633193445d5c8d0c03cd17b5ba4f630fc01438b1b2200",
+      "philosophy.md": "24849da42af1e64048f3b4acb266460507a19a516c9ed85f882e5bc9ae6f5307",
+      "psychology.md": "f472551bdd830cc0cedea30664825ae069ccd39de3f7f7080a0fdba985db88a8",
+      "sources.jsonl": "568865cca4750cf1896cc28f3f2671ffeec065c36fb26bcca27b6427e62c9901"
+    },
+    "limits": [
+      "Single bounded synthetic eight-turn scenario, no live host activation tested.",
+      "Assistant replies generated by one separate agent context from a coordinator-provided script; no claim of multiple model vendors or independent response-quality scoring.",
+      "Hashes and helper validation measure persistence, not general factual/persona quality.",
+      "No real-person research, audio or external API usage."
+    ]
+  },
+  "execution": {
+    "helper_api": "Imported actual drafts.py, library.py and state.py Python functions; outputs inspected before subsequent user turns.",
+    "isolation": "temporary fixture library, drafts, state and candidates; real libraries and user testing project untouched."
+  }
+}

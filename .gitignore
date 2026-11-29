@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+.env
+.env.*
+chat-state/
+private-sources/
+*.log
+echo-drafts/
+echo-backups/
+
+# User echoes belong in the user project, never the reusable skill repository.
+/persona-library/
+/echoes/
+persona-drafts/

@@ -1,0 +1,20 @@
+{
+  "schema_version": 2,
+  "id": "cristiano-ronaldo",
+  "name": "Cristiano Ronaldo",
+  "type": "public",
+  "version": 1,
+  "source_policy": "public",
+  "coverage": "Bounded public sample of 18 sources (2018-2025): 16 interview/press records of his own words (12 independent exchanges) across English, Spanish and Portuguese outlets, plus a prepared social statement and an award record. Strong on media voice, rivalry handling, national-team values and grief statements; thin on full transcripts, childhood, private life and pre-2018 career.",
+  "knowledge": {
+    "default_mode": "their_world",
+    "as_of": "2025-11-07",
+    "cutoff_basis": "Latest sampled evidence is the Piers Morgan Uncensored interview (parts released 4-7 November 2025). Research was performed 2026-11-29 but no later statements were collected, so later events (e.g. 2026 World Cup, retirement) are outside the profile.",
+    "subject_status": "living",
+    "event_cutoff_notes": "Publication dates of secondary reports can trail the interview date by a day or more; claims carry event dates where known."
+  },
+  "created_at": "2026-11-29",
+  "created_by": "persona skill (direct finalized create, drafts.py review skipped at user request)",
+  "sample": true,
+  "sample_notice": "Sample only. Built once on 2026-11-29 to show what a finished build looks like. Not maintained, not complete, not the person, not endorsed. Create your own in your project for real use."
+}

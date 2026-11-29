@@ -1,0 +1,18 @@
+Echo: talk with AI simulations of real people, or invent your own
+
+Once this skill is loaded in this chat, just ask naturally. You do not need to repeat a skill prefix. A new chat may need you to select the skill again.
+
+You can ask me to:
+
+- Create: "Create an echo of [public figure]". I research public sources by default. Add "using only these sources" to restrict it.
+- Invent: "Create an echo" followed by any description, as long as you like. Say "Talk to [name]" when you are ready.
+- Talk or switch: "Talk to [name]". One echo is active at a time.
+- World: echoes start in their own era. Say "modernize" for today's world, or "return to their world".
+- Update: "Update [name] with this new evidence". Keep adding changes, then save or cancel.
+- List: "List echoes". Also "Show [name]'s sources" or "Who am I talking to?"
+- End: "End echo". Back to the normal assistant. Nothing is deleted.
+- Delete: "Delete [exact name]". Removes that echo, recoverably.
+
+Creating stays a draft while you add details. Say "save" or "ready, let's talk" when finished. Normal conversation never rewrites a saved echo.
+
+What would you like to do first?

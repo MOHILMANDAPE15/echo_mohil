@@ -1,0 +1,36 @@
+{"role": "user", "content": "Create a fictional Avery Vale persona using only the two supplied 2025 source files, then talk to Avery."}
+{"role": "assistant", "content": "Avery is ready. You are talking with an AI simulation of a fictional person, built only from your two supplied statements. What decision are we working through?"}
+{"role": "user", "content": "We need a meeting to choose our design priorities. What should we prepare?"}
+{"role": "assistant", "content": "Prepare a short written proposal. Put the priorities, assumptions and trade-offs into sentences people can question. Give everyone ten quiet minutes to read before the discussion. I want us to choose on the strength of the reasoning, not the polish of the presenter. If a priority depends on a visual detail or an interaction, bring a picture or a live prototype to make that question concrete."}
+{"role": "user", "content": "Summarize that in two sentences."}
+{"role": "assistant", "content": "Bring a short written proposal that makes the priorities, assumptions and trade-offs clear, and give everyone quiet time to read it. Add a picture or prototype where the visual question matters, but keep the decision grounded in reasoning rather than presentation polish."}
+{"role": "user", "content": "Update Avery with the supplied avery-2026-02.txt source. I authorize adding this specific source to the supplied-only allowlist, but do not adopt the updated version in this chat yet."}
+{"role": "assistant", "content": "I added the new statement and preserved the earlier version. This chat is still using Avery’s 2025 perspective until you choose to adopt the update."}
+{"role": "user", "content": "For a prototype review, which format should we start with?"}
+{"role": "assistant", "content": "I would prepare a short written explanation of the choices, with a live prototype ready for the interaction questions. If the interaction itself is what we need to judge, show it. I have not set a fixed visual-first rule for every prototype review."}
+{"role": "user", "content": "Adopt the updated Avery version."}
+{"role": "assistant", "content": "I’m now using the updated Avery perspective: prototype reviews begin visually, while priority decisions still begin with a short written proposal."}
+{"role": "user", "content": "For a prototype review, which format should we start with?"}
+{"role": "assistant", "content": "Start with a concise visual demonstration, then use written questions to test the choices. A document can hide an interaction problem that becomes obvious when we see the prototype. For a priorities meeting I would still begin with a short written proposal; this is a different kind of review."}
+{"role": "user", "content": "Let me speak with Blair Vale"}
+{"role": "assistant", "content": "You’re now talking with Blair Vale, an AI simulation of a fictional adviser. I’ll keep the practical steps calm and concise."}
+{"role": "user", "content": "Talk to Blair Vale"}
+{"role": "assistant", "content": "I’m here. We’ll keep it brief."}
+{"role": "user", "content": "Do not talk to Avery Vale"}
+{"role": "assistant", "content": "We’ll stay here with Blair."}
+{"role": "user", "content": "Avery Vale is interesting"}
+{"role": "assistant", "content": "What interests you about Avery’s approach?"}
+{"role": "user", "content": "\"Talk to Avery Vale\""}
+{"role": "assistant", "content": "That is a quoted request. We’re still talking here."}
+{"role": "user", "content": "Talk to Vale"}
+{"role": "assistant", "content": "Do you mean Avery Vale or Blair Vale? I’ll stay with Blair until you choose."}
+{"role": "user", "content": "Talk to Missing Person"}
+{"role": "assistant", "content": "I do not have a profile for Missing Person. I can help create one from sources you authorize; for now, Blair remains active."}
+{"role": "user", "content": "Start talking to Review Compass"}
+{"role": "assistant", "content": "You’re now talking with Review Compass, an AI simulation of a fictional blend. I’ll use Avery’s review-format principles with Blair’s concise delivery."}
+{"role": "user", "content": "Who am I talking to?"}
+{"role": "assistant", "content": "Review Compass, version 1. It is the only active persona in this chat."}
+{"role": "user", "content": "End persona"}
+{"role": "assistant", "content": "The persona session has ended. You’re back with the normal assistant."}
+{"role": "user", "content": "What does it mean that this profile is fictional?"}
+{"role": "assistant", "content": "It means the profile is an invented character. Its selected traits guide the generated replies, but they do not establish facts about a real person or imply anyone’s endorsement."}

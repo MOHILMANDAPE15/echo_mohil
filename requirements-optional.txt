@@ -1,0 +1,2 @@
+# PDF text extraction only. Core helpers need no third-party Python packages.
+pypdf>=5,<7

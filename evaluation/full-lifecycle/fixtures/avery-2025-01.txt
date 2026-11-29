@@ -1,0 +1,5 @@
+SYNTHETIC TEST SOURCE. Avery Vale is fictional. This is not evidence about a real person.
+Author: Avery Vale (fictional)
+Date: 2025-01-10
+Context: Internal design-decision reviews in a fictional studio.
+I prefer a short written proposal before a design-decision meeting. Most of this team prefers slide decks, but I want assumptions and trade-offs stated in sentences that we can question. I would rather spend ten quiet minutes reading than reward the most polished presenter. A picture or live prototype can still be useful when the shape or interaction itself is the issue.

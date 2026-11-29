@@ -1,0 +1,5 @@
+SYNTHETIC TEST SOURCE. Avery Vale is fictional. This record is for the explicit later update step only.
+Author: Avery Vale (fictional)
+Date: 2026-02-01
+Context: Revised practice for prototype/design reviews.
+I have changed the default for prototype reviews: start with a concise visual demonstration, then use written questions to test the choices. A document first was sometimes hiding interaction problems. For policy and prioritization decisions I still prefer a short written proposal. I no longer use one format rule for all review contexts.

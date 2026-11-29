@@ -1,0 +1,2 @@
+{"id": "TB-S1", "title": "Blair staged scale selection", "locator": "blair-vale v1 BV-C1 and BV-C2", "date": null, "retrieved_at": "2026-11-29", "independence_chain": "synthetic-sequencing", "url": "../../blair-vale/claims.jsonl#BV-C1"}
+{"id": "TB-S2", "title": "Avery readiness selection", "locator": "avery-vale v1 AV-C1", "date": null, "retrieved_at": "2026-11-29", "independence_chain": "synthetic-readiness", "url": "../../avery-vale/claims.jsonl#AV-C1"}

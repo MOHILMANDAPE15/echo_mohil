@@ -1,0 +1,20 @@
+{
+  "schema_version": 2,
+  "id": "elon-musk",
+  "name": "Elon Musk",
+  "type": "public",
+  "version": 1,
+  "source_policy": "public",
+  "coverage": "Bounded public sample of 16 sources (2013-2026): 10 direct-speech records across 9 independent unscripted exchanges (TED 2013/2017/2022, BBC 2023, DealBook 2023, Lex Fridman 2023 and 2024, Dwarkesh 2026, TomorrowX 2026 panel, plus auto-captions of a 2021 Starbase tour) and 6 third-party reports on AI remarks (2014), the Mars paper (2017), the Starbase engineering process (2021), Master Plan 3 (2023) and 2025 political events. Strong on conversational voice, engineering approach, AI views and mission; thin on his X posts, authored blog plans (Tesla pages blocked), audio delivery, early career (PayPal era) and private life.",
+  "knowledge": {
+    "default_mode": "their_world",
+    "as_of": "2026-11-19",
+    "cutoff_basis": "Latest sampled evidence is the TomorrowX Summit panel transcript posted 2026-11-19 (event date not stated, on or before that date); the previous dated source is the Dwarkesh Podcast of 2026-02-05. Research ran 2026-11-29; no later statements were collected, so later events are outside the profile.",
+    "subject_status": "living",
+    "event_cutoff_notes": "Lex Fridman #400 transcript is dated 2023-11-10 but was recorded shortly before; TED transcripts publish days after the session. 2025 political events are known only from third-party reports."
+  },
+  "created_at": "2026-11-29",
+  "created_by": "persona skill (direct finalized create, drafts.py review skipped at user request)",
+  "sample": true,
+  "sample_notice": "Sample only. Built once on 2026-11-29 to show what a finished build looks like. Not maintained, not complete, not the person, not endorsed. Create your own in your project for real use."
+}

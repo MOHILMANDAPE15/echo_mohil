@@ -1,0 +1,22 @@
+name: Echo didn't sound right
+description: An echo answered out of character, invented a fact, or slipped into assistant voice
+labels: [echo-quality]
+body:
+  - type: input
+    attributes:
+      label: Which echo
+      placeholder: "Public figure name, or 'custom'"
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: The exchange
+      description: Paste your message and the echo's reply.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What was off
+      description: "For example: a question they would never ask, a wrong fact, too long, generic tone. A source link showing how they really talk helps a lot."
+    validations:
+      required: true

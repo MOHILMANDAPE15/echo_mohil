@@ -1,0 +1,12 @@
+{
+  "name": "echo",
+  "owner": { "name": "romene-dev" },
+  "plugins": [
+    {
+      "name": "echo",
+      "source": "./",
+      "description": "Evidence-grounded AI simulations of public figures or invented characters that speak the way the person actually speaks.",
+      "version": "1.0.0"
+    }
+  ]
+}
