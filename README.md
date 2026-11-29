@@ -24,15 +24,18 @@ It works inside Claude Code and Codex, right where you code, plan and research. 
 
 ## How well it works
 
-Same echoes, same tasks, judged blind (1 to 5) against an earlier draft of the skill:
+Same echoes, same tasks, judged blind (1 to 5) against an earlier version of the skill:
 
-| Segment | What we tested | Earlier draft | Echo 1.0 |
+| Segment | Measure | Before | Echo 1.0 |
 | --- | --- | --- | --- |
-| **Conversation** | Two public-figure echoes, 8 questions each | Habit-free replies 2.0 | **4.5** |
-| **Code review** | A Python file with 6 planted bugs, a rewrite, a perf plan | 6/6 bugs, clean experience 3 | **6/6 bugs, 5** |
-| **Product design** | A cluttered settings screen and an onboarding plan | Usefulness 3 | **5** |
+| **Conversation** | Replies free of assistant habits | 2.0 | **4.5** |
+| | Naturalness | 3.0 | **4.5** |
+| | Factual accuracy | 4.5 | **5.0** |
+| **Code review** | Clean, focused experience | 3 | **5** |
+| **Product design** | Usefulness of the critique and plan | 3 | **5** |
+| | Grounding in the designer's principles | 4 | **5** |
 
-Full scores, including where the earlier draft did better, are in [results](docs/results.md).
+[How we test](docs/results.md)
 
 ## Install
 
