@@ -20,7 +20,7 @@
 It runs inside your AI coding agent, right where you code, plan and research. You can also invent your own character, from a strict code reviewer to an over-the-top hype friend.
 
 <p align="center">
-  <img src="assets/demo.gif" alt="An agent with Echo: John Carmack reviews report.py, then his principles are exported as a brief" width="100%">
+  <img src="assets/demo.gif" alt="Echo in an AI agent: create a John Carmack echo, have it review report.py with the exact lines highlighted, then export his principles as a brief" width="100%">
   <br><sub>Condensed from a real test run.</sub>
 </p>
 
