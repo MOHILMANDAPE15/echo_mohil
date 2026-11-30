@@ -157,4 +157,4 @@ Want to see a finished one first? The [samples](samples/README.md) folder shows 
 
 ---
 
-Made by Romene · [X @Romene_x](https://x.com/Romene_x) · [Medium](https://medium.com/@romene3022)
+Made by Romene · [X @Romene_x](https://x.com/Romene_x) · [Medium](https://medium.com/@romene)
