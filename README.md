@@ -149,7 +149,7 @@ Want to see a finished one first? The [samples](samples/README.md) folder shows 
 
 ## Learn more
 
-[Beginner guide](docs/guide.md) · [Results](docs/results.md) · [Setup and upgrading](docs/setup.md) · [Testing](docs/verification.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+[The story behind Echo](https://dev.to/romene/john-carmack-reviewed-my-code-and-dieter-rams-roasted-my-ui-well-their-echoes-did-51j0) · [Beginner guide](docs/guide.md) · [Results](docs/results.md) · [Setup and upgrading](docs/setup.md) · [Testing](docs/verification.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
 ## License
 
