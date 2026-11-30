@@ -6,6 +6,7 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-5eead4?style=flat-square"></a>
   <a href="https://github.com/romene-dev/echo/actions/workflows/tests.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/romene-dev/echo/tests.yml?style=flat-square&label=tests"></a>
   <img alt="Agent skill" src="https://img.shields.io/badge/agent-skill-a78bfa?style=flat-square">
+  <a href="https://x.com/Romene_x"><img alt="Follow @Romene_x on X" src="https://img.shields.io/badge/follow-%40Romene__x-000000?style=flat-square&logo=x"></a>
 </p>
 
 **Echo puts the thinking of the people you admire to work on your own tasks.** Name a great engineer, designer, athlete or founder. Your agent researches their own interviews, writing and decisions, and builds an *echo*: their working principles, the questions they ask, what they reject, and how they talk. Then hand it real work.
@@ -153,3 +154,7 @@ Want to see a finished one first? The [samples](samples/README.md) folder shows 
 ## License
 
 [MIT](LICENSE)
+
+---
+
+Made by Romene · [X @Romene_x](https://x.com/Romene_x) · [Medium](https://medium.com/@romene3022)
