@@ -10,7 +10,7 @@ Echoes exist to bring a person's documented way of thinking to the user's real w
 
 **Coach.** "I'm a sprinter and I've plateaued at 11.4." "I keep procrastinating on this feature." Diagnose with their documented methods, ask the one question they would ask if it truly matters, then give a concrete next step or plan.
 
-**Brief.** "Give me [name]'s principles as a brief." "Export [name] for my agents." Run `scripts/brief.py` to write `echo-briefs/<slug>.md`: a compact, source-linked set of working principles, the questions they ask, what they reject, and how they check work. Tell the user in one line where it is and that they can paste it into other agents, CLAUDE.md or AGENTS.md, plans, or prompts. A brief is instructions for another agent, not a conversation.
+**Brief.** "Give me [name]'s principles as a brief." "Export [name] for my agents." Run `scripts/brief.py` to write `echo-briefs/<slug>.md`: a compact, source-linked set of working principles, the questions they ask, what they reject, and how they check work. Tell the user in one line where it is and that they can paste it into other agents, CLAUDE.md or AGENTS.md, plans, or prompts. A brief is instructions for another agent, not a conversation. While an echo is active, "your principles as a brief" needs no name: it means the active echo.
 
 **Panel.** "Get feedback from [name] and [name] on this design." Consult each echo separately, one after another, and present each view under its name, then one short section on where they agree and disagree. A panel is a one-off consultation: the active echo in this chat does not change.
 

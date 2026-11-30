@@ -108,6 +108,11 @@ def interpret(text, library, active=False, drafts=None):
                     'next_step': 'Run brief.py on the echo; reply in one line with where the brief is and how to use it.'}
         if len(found) > 1:
             return {'action': 'clarify', 'target': brief.group(1), 'candidates': found}
+    # "Your principles as a brief" while an echo is active means the active echo.
+    if active and re.fullmatch(r'(?:(?:turn|export|make|write|save|put|give me|get me)\s+)?(?:your|these|his|her|their)\s+(?:working\s+)?(?:principles|playbook)'
+                               r'\s+(?:into|as)\s+an?\s+brief(?:\s+for\s+(?:my\s+)?(?:agents?|team|coding agents?|claude\.md|agents\.md))?', clean, re.I):
+        return {'action': 'brief', 'use_active': True, 'executes_tools': False,
+                'next_step': 'Run brief.py on the active echo; reply in one line with where the brief is.'}
     panel = re.fullmatch(r'(?:get\s+|ask for\s+)?(?:feedback|reviews?|opinions?|thoughts)\s+from\s+(.+?)(?:\s+(?:on|about)\s+(.+))?', clean, re.I)
     if panel:
         names = [x.strip() for x in re.split(r'\s*,\s*|\s+and\s+', panel.group(1)) if x.strip()]

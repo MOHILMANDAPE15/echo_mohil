@@ -169,6 +169,12 @@ class IntentTests(unittest.TestCase):
   r=i.interpret('Get feedback from Morgan Vale and Taylor Vale on this design',self.root)
   self.assertEqual((r['action'],[e['id'] for e in r['echoes']],r['task']),('panel',['morgan-vale','taylor-vale'],'this design'))
   self.assertNotEqual(i.interpret('get feedback from the team',self.root,active=True)['action'],'panel')
+ def test_brief_without_a_name_uses_the_active_echo(self):
+  for text in ['Turn your principles into a brief for my agents','your principles as a brief','Export your principles as a brief for my coding agents']:
+   with self.subTest(text=text):
+    r=i.interpret(text,self.root,active=True);self.assertEqual((r['action'],r.get('use_active')),('brief',True))
+  # Contrast: with no active echo there is nobody to export.
+  self.assertEqual(i.interpret('your principles as a brief',self.root,active=False)['action'],'conversation')
  def test_same_target_preserves_preferences_context_and_pin(self):
   state={'active':None,'adaptations':{},'user_context':'launch Monday'}
   s.transition(state,'start',self.root,'morgan-vale');s.transition(state,'prefer',self.root,key='length',value='short')
