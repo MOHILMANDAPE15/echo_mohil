@@ -23,10 +23,6 @@ It runs inside your AI coding agent, right where you code, plan and research. Yo
   <br><sub>Condensed from a real test run.</sub>
 </p>
 
-<p align="center">
-  <img src="assets/demo.svg" alt="Four echoes: John Carmack reviewing code, Dieter Rams critiquing a settings screen, Ada Lovelace in conversation, and a custom hype-friend echo" width="100%">
-</p>
-
 ## How well it works
 
 Same echoes, same tasks, judged blind (1 to 5) against an earlier version of the skill:
@@ -110,6 +106,12 @@ Dieter Rams's principles as a brief
 | **Get feedback from [name] and [name]** | A panel: each view separately, then where they agree and disagree. |
 | **Talk to [name]** / **End echo** | Just talk, in their voice. One echo is active at a time. |
 | **List echoes** / **Delete** / **Restore** | Manage your library. Deletes are recoverable. |
+
+More examples, from code review to an invented character:
+
+<p align="center">
+  <img src="assets/demo.svg" alt="Four echoes: John Carmack reviewing code, Dieter Rams critiquing a settings screen, Ada Lovelace in conversation, and a custom hype-friend echo" width="100%">
+</p>
 
 ## What makes it different
 
