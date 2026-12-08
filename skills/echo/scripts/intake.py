@@ -167,7 +167,10 @@ def render_pdf_page(path, page, prefix):
     if not shutil.which('pdftoppm'): raise RuntimeError('PDF page renderer unavailable')
     with tempfile.TemporaryDirectory(prefix='persona-fonts-') as temporary:
         config = Path(temporary)/'fonts.conf'
-        config.write_text('<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontconfig><dir>/System/Library/Fonts</dir><dir>/usr/share/fonts</dir><cachedir>'+temporary+'/cache</cachedir></fontconfig>')
+        font_dirs = '<dir>/System/Library/Fonts</dir><dir>/usr/share/fonts</dir>'
+        if sys.platform == 'win32':
+            font_dirs += '<dir>' + html.escape(str(Path(os.environ.get('WINDIR', r'C:\Windows')) / 'Fonts')) + '</dir>'
+        config.write_text('<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontconfig>' + font_dirs + '<cachedir>' + html.escape(str(Path(temporary) / 'cache')) + '</cachedir></fontconfig>', encoding='utf-8')
         env = dict(os.environ, FONTCONFIG_FILE=str(config), FONTCONFIG_PATH=temporary, XDG_CACHE_HOME=temporary)
         subprocess.run(['pdftoppm', '-f', str(page), '-l', str(page), '-scale-to', '1500', '-png', '-singlefile', str(path), str(prefix)], env=env, capture_output=True, text=True, timeout=30, check=True)
     return Path(str(prefix)+'.png')
@@ -341,7 +344,7 @@ def run(request, output_dir):
         raise ValueError('Source IDs must be unique safe slugs')
     results = [extract(item, request, output_dir) for item in items]
     payload = {'source_policy': request.get('source_policy'), 'capabilities': capabilities(), 'receipts': results, 'notes': 'Staged extraction only. Review evidence and explicitly create/update an echo before durable incorporation.'}
-    (output_dir/'receipts.json').write_text(json.dumps(payload, ensure_ascii=False, indent=2)+'\n')
+    (output_dir/'receipts.json').write_text(json.dumps(payload, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     return payload
 
 
@@ -354,7 +357,7 @@ def main():
     if args.capabilities: result = capabilities()
     else:
         if not args.request or not args.output: parser.error('--request and --output required')
-        result = run(json.loads(args.request.read_text()), args.output)
+        result = run(json.loads(args.request.read_text(encoding='utf-8')), args.output)
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__': main()

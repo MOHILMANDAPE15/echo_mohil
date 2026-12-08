@@ -27,10 +27,14 @@ class SchemaTests(unittest.TestCase):
         self.assertEqual((draft/'claims.jsonl').read_bytes(),(old/'claims.jsonl').read_bytes())
         self.assertEqual(library.hashes(draft/'.internal/legacy'),before)
         self.assertEqual(validate_library.validate(draft),[])
+        migrated_source=json.loads((draft/'sources.jsonl').read_text(encoding='utf-8').splitlines()[0])
+        self.assertEqual(migrated_source['evidence_path'],'evidences/review/S1.md')
+        self.assertNotIn('\\',migrated_source['evidence_path'])
+        self.assertIn('(evidences/review/S1.md)',(draft/'philosophy.md').read_text(encoding='utf-8'))
         self.assertEqual({p.name for p in draft.glob('*.md')},{'philosophy.md','psychology.md','emotions.md','experiences.md'})
         library.publish(live,draft,'update')
         self.assertEqual(library.hashes(live/'.versions/fixture/1'),before)
-        self.assertTrue(state.transition(chat,'resolve',live).endswith('/.versions/fixture/1'))
+        self.assertTrue(Path(state.transition(chat,'resolve',live)).as_posix().endswith('/.versions/fixture/1'))
         state.transition(chat,'adopt',live,'fixture');self.assertEqual(chat['active']['version'],2)
         self.assertEqual(state.transition(chat,'resolve',live),str(old.resolve()))
     def test_new_schema_create_update_delete(self):
@@ -68,5 +72,17 @@ class SchemaTests(unittest.TestCase):
         before=library.hashes(draft)
         with self.assertRaises(FileExistsError):migrate.prepare(old,draft)
         self.assertEqual(library.hashes(draft),before)
+    def test_utf8_profiles_and_posix_hashes_across_platforms(self):
+        import brief
+        old=legacy(self.root/'library');m=json.loads((old/'manifest.json').read_text(encoding='utf-8'))
+        m['name']='René “Test”';(old/'manifest.json').write_text(json.dumps(m,ensure_ascii=False),encoding='utf-8')
+        s=json.loads((old/'sources.jsonl').read_text(encoding='utf-8'))
+        s['title']='Interview — “Precision” & café';(old/'sources.jsonl').write_text(json.dumps(s,ensure_ascii=False)+'\n',encoding='utf-8')
+        draft=self.root/'staging/fixture';migrate.prepare(old,draft,'review')
+        self.assertEqual(validate_library.validate(draft),[])
+        self.assertTrue(all('\\' not in k for k in library.hashes(draft)))
+        (draft/'philosophy.md').write_text('# Philosophy\n\n## Working principles\n\n- **Check “exact” state.** How they check it: inspect inputs.\n',encoding='utf-8')
+        out=brief.build(draft)
+        self.assertIn('René “Test”',out);self.assertIn('Interview — “Precision” & café',out)
 
 if __name__=='__main__':unittest.main()

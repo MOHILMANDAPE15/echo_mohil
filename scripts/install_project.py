@@ -46,4 +46,4 @@ print(f'Keep chat-state/, {drafts}/ and echo-backups/ out of version control.')
 invocation = '$echo help' if a.host == 'codex' else '/echo help'
 print(f'Next step for the user: start a new chat in this project and type {invocation}.')
 print()
-print((target/'templates/welcome.txt').read_text(),end='')
+print((target/'templates/welcome.txt').read_text(encoding='utf-8'),end='')

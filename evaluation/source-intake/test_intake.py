@@ -69,7 +69,9 @@ class IntakeTests(unittest.TestCase):
         self.assertEqual(r['status'],'blocked')
     def test_symlink_does_not_expand_allowed_scope(self):
         with tempfile.TemporaryDirectory() as d:
-            root=Path(d);(root/'allowed.txt').write_text('ok');(root/'other.txt').write_text('not allowed');(root/'alias').symlink_to(root/'other.txt')
+            root=Path(d);(root/'allowed.txt').write_text('ok',encoding='utf-8');(root/'other.txt').write_text('not allowed',encoding='utf-8')
+            try:(root/'alias').symlink_to(root/'other.txt')
+            except OSError as e:self.skipTest(f'Symlinks unavailable in this environment: {e}')
             with self.assertRaises(PermissionError):m.allowed({'source_policy':'supplied-only','allowed_sources':[str(root/'allowed.txt')]},str(root/'alias'))
     def test_redirect_cannot_expand_source_only_scope(self):
         class Opener:
