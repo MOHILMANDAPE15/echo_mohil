@@ -47,7 +47,7 @@ def local_target(root, parent, raw):
 def validate(root, expected_id=None):
     root=Path(root);errors=[]
     try:
-        m=json.loads((root/'manifest.json').read_text())
+        m=json.loads((root/'manifest.json').read_text(encoding='utf-8'))
     except (OSError,ValueError) as e:return ['Cannot read manifest: '+str(e)]
     errors.extend(validate_knowledge(m))
     schema=schema_version(m)
@@ -78,8 +78,8 @@ def validate(root, expected_id=None):
             errors.append('Missing '+composition+' for custom/fusion')
         if m.get('id')!=(expected_id or root.name):errors.append('Manifest ID differs from folder')
         if type(m.get('version')) is not int or m['version']<1:errors.append('Invalid version')
-        sources=[json.loads(x) for x in (root/'sources.jsonl').read_text().splitlines() if x.strip()]
-        claims=[json.loads(x) for x in (root/'claims.jsonl').read_text().splitlines() if x.strip()]
+        sources=[json.loads(x) for x in (root/'sources.jsonl').read_text(encoding='utf-8').splitlines() if x.strip()]
+        claims=[json.loads(x) for x in (root/'claims.jsonl').read_text(encoding='utf-8').splitlines() if x.strip()]
         ids={s['id'] for s in sources}
         if len(ids)!=len(sources):errors.append('Duplicate source IDs')
         if len({c['id'] for c in claims})!=len(claims):errors.append('Duplicate claim IDs')
@@ -119,7 +119,7 @@ def validate(root, expected_id=None):
         if schema==2:
             for p in root.rglob('*.md'):
                 if '.internal' in p.relative_to(root).parts and p!=root/'.internal/composition.md':continue
-                for link in re.findall(r'\]\(([^)]+)\)',p.read_text()):
+                for link in re.findall(r'\]\(([^)]+)\)',p.read_text(encoding='utf-8')):
                     if urlsplit(link).scheme or link.startswith('#'):continue
                     try:
                         target=local_target(root,p.parent,link)

@@ -34,7 +34,7 @@ def save(folder,record):
     folder.mkdir(parents=True,exist_ok=True,mode=0o700)
     fd,name=tempfile.mkstemp(dir=folder)
     try:
-        with os.fdopen(fd,'w') as f:json.dump(record,f,indent=2);f.write('\n')
+        with os.fdopen(fd,'w',encoding='utf-8') as f:json.dump(record,f,indent=2);f.write('\n')
         os.replace(name,folder/'draft.json')
     finally:
         if os.path.exists(name):os.unlink(name)
@@ -50,7 +50,7 @@ def locked(folder):
 def read(folder,library):
     p=folder/'draft.json'
     if not p.is_file():raise ValueError('No open draft. Use an explicit Create or Update request first; ordinary conversation never changes the saved echo.')
-    record=json.loads(p.read_text())
+    record=json.loads(p.read_text(encoding='utf-8'))
     if record.get('session_id')!=folder.name or record.get('library')!=str(library):
         raise ValueError('Draft session/library identity mismatch; do not reuse another chat or library draft')
     return record
@@ -71,7 +71,7 @@ def begin(library,draft_root,session,action,persona_id,request,kind=None,name=No
             previous=read(folder,library)
             if previous['status'] in ('drafting','reviewed','finalizing'):raise ValueError('A draft is already open; append, finalize or cancel it first')
             archive=folder/'archive';archive.mkdir(exist_ok=True)
-            (archive/(previous['draft_id']+'.json')).write_text(json.dumps(previous,indent=2)+'\n')
+            (archive/(previous['draft_id']+'.json')).write_text(json.dumps(previous,indent=2)+'\n',encoding='utf-8')
         target=library/persona_id
         if action=='update':
             manifest=lib.checked(target);kind=manifest['type'];name=manifest['name'];version=manifest['version'];base=lib.hashes(target)
@@ -96,7 +96,7 @@ def check_grounding(record,manifest,candidate,grounding):
     if grounding.get('basis')!=BASIS[record['type']]:raise ValueError('Wrong grounding basis for this echo type')
     nonempty(grounding.get('summary'),'Grounding summary')
     if grounding.get('unresolved_requests')!=[]:raise ValueError('Resolve unsupported/conflicting draft requests before finalization; unsupported real-person beliefs belong in a separate fictional fork')
-    claims=[json.loads(line) for line in (candidate/'claims.jsonl').read_text().splitlines() if line.strip()]
+    claims=[json.loads(line) for line in (candidate/'claims.jsonl').read_text(encoding='utf-8').splitlines() if line.strip()]
     if record['type'] in ('public','private'):
         reviews=grounding.get('claims')
         if not isinstance(reviews,dict) or set(reviews)!={c['id'] for c in claims}:
@@ -174,7 +174,7 @@ def main():
     if x.command=='begin':result=begin(*base,x.action,x.id,x.request,x.type,x.name)
     elif x.command=='append':result=append(*base,x.request,x.interpretation)
     elif x.command=='inspect':result=inspect(*base)
-    elif x.command=='review':result=review(*base,x.candidate,x.summary,json.loads(x.grounding_review.read_text()),x.source_scope_authorization)
+    elif x.command=='review':result=review(*base,x.candidate,x.summary,json.loads(x.grounding_review.read_text(encoding='utf-8')),x.source_scope_authorization)
     elif x.command=='finalize':result=finalize(*base,x.completion_request,x.after)
     else:result=cancel(*base,x.request)
     print(json.dumps(result,indent=2))

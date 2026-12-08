@@ -85,7 +85,7 @@ class DraftTests(unittest.TestCase):
                 result=drafts.finalize(*self.args(kind),'Finish the update and use it',after='adopt')
                 self.assertEqual(result['requested_after'],'adopt');self.assertEqual(chat,pinned)
                 self.assertEqual(library.hashes(self.lib/'.versions'/kind/'1'),base)
-                self.assertTrue(state.transition(chat,'resolve',self.lib).endswith('/1'))
+                self.assertTrue(Path(state.transition(chat,'resolve',self.lib)).as_posix().endswith('/1'))
                 state.transition(chat,'adopt',self.lib,kind);self.assertEqual(chat['active']['version'],2);self.assertEqual(chat['knowledge_mode'],'modernized')
     def test_grounding_review_rejects_unsupported_real_traits_but_allows_authored_custom(self):
         self.begin_create();p=candidate(self.root/'real');bad=grounding('public');bad['unresolved_requests']=['User wants unsupported historical belief']

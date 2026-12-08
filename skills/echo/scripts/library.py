@@ -22,7 +22,7 @@ def hashes(root):
     result={}
     for p in sorted(Path(root).rglob('*')):
         if p.is_symlink():raise ValueError('Draft/library symlinks are not supported')
-        if p.is_file():result[str(p.relative_to(root))]=hashlib.sha256(p.read_bytes()).hexdigest()
+        if p.is_file():result[p.relative_to(root).as_posix()]=hashlib.sha256(p.read_bytes()).hexdigest()
     return result
 
 def checked(root):
@@ -31,7 +31,7 @@ def checked(root):
     hashes(root)
     errors=validate(root)
     if errors:raise ValueError('Invalid echo: '+'; '.join(errors))
-    manifest=json.loads((root/'manifest.json').read_text())
+    manifest=json.loads((root/'manifest.json').read_text(encoding='utf-8'))
     safe_id(manifest['id'])
     if type(manifest['version']) is not int or manifest['version']<1:raise ValueError('Version must be a positive integer')
     return manifest
@@ -71,7 +71,7 @@ def publish(library,draft,action,allow_scope_change=False,expected_hashes=None):
                 raise ValueError('Source scope changed; requires explicit user authorization before allow-scope-change')
             if schema_version(candidate)<schema_version(old):
                 raise ValueError('Schema downgrade is not supported; retain the current schema')
-            previous=history_path(target,old).read_text();updated=history_path(draft,candidate).read_text()
+            previous=history_path(target,old).read_text(encoding='utf-8');updated=history_path(draft,candidate).read_text(encoding='utf-8')
             if not updated.startswith(previous) or len(updated)<=len(previous):
                 raise ValueError('Update must retain and extend the change history')
         work=library/'.transactions'/uuid.uuid4().hex
@@ -91,7 +91,7 @@ def publish(library,draft,action,allow_scope_change=False,expected_hashes=None):
                     snapshot.parent.mkdir(parents=True,exist_ok=True)
                     os.rename(snapshot_stage,snapshot)
                 backup=work/'previous'/persona_id;backup.parent.mkdir()
-                (work/'recovery.json').write_text(json.dumps({'target':str(target),'backup':str(backup),'snapshot':str(snapshot)},indent=2)+'\n')
+                (work/'recovery.json').write_text(json.dumps({'target':str(target),'backup':str(backup),'snapshot':str(snapshot)},indent=2)+'\n',encoding='utf-8')
                 os.rename(target,backup)
                 try:
                     os.rename(stage,target)
@@ -111,7 +111,7 @@ def active_elsewhere(state_dir,persona_id,current_session=None):
     """Chat sessions (other than this one) whose saved state has this echo active."""
     found=[]
     for p in sorted(Path(state_dir).glob('*.json')) if state_dir and Path(state_dir).is_dir() else []:
-        try:state=json.loads(p.read_text())
+        try:state=json.loads(p.read_text(encoding='utf-8'))
         except (OSError,ValueError):continue
         if (state.get('active') or {}).get('id')==persona_id and p.stem!=current_session:found.append(p.stem)
     return found

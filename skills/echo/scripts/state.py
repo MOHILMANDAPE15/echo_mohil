@@ -13,7 +13,7 @@ def slug(value):
     return value
 
 def checked_manifest(root, expected_id, expected_version=None):
-    manifest = json.loads((root / 'manifest.json').read_text())
+    manifest = json.loads((root / 'manifest.json').read_text(encoding='utf-8'))
     if manifest.get('id') != expected_id:
         raise ValueError('Manifest identity differs from requested echo')
     version = manifest.get('version')
@@ -72,7 +72,7 @@ def knowledge_status(state, library):
     """Inspect effective pinned scope without writing state or changing source permission."""
     if not state.get('active'):return None
     root=Path(transition(state,'resolve',library))
-    manifest=json.loads((root/'manifest.json').read_text())
+    manifest=json.loads((root/'manifest.json').read_text(encoding='utf-8'))
     scope=manifest.get('knowledge',{})
     # A legacy chat lacking mode state never silently becomes modernized, even
     # if a newer/default manifest later advertises modern knowledge.
@@ -104,7 +104,7 @@ def main():
     if state_dir == library or library in state_dir.parents:
         raise ValueError('Private state must live outside the echo library')
     path = state_dir / (sid + '.json')
-    state = json.loads(path.read_text()) if path.exists() else {'session_id': sid, 'active': None, 'adaptations': {}}
+    state = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {'session_id': sid, 'active': None, 'adaptations': {}}
     if state['session_id'] != sid:
         raise ValueError('Session identity mismatch')
     decision = None
@@ -120,7 +120,7 @@ def main():
         state_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
         fd, temporary = tempfile.mkstemp(dir=state_dir)
         try:
-            with os.fdopen(fd, 'w') as f:
+            with os.fdopen(fd, 'w', encoding='utf-8') as f:
                 json.dump(state, f, indent=2); f.write('\n')
             os.replace(temporary, path)
         finally:

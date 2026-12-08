@@ -21,11 +21,11 @@ class MaintenanceTests(unittest.TestCase):
                 r=subprocess.run([sys.executable,str(ROOT/'skills/echo/scripts/state.py'),'--library',str(library),'--state-dir',str(state),'--session','trial','--utterance',text],cwd=workspace,capture_output=True,text=True)
                 self.assertEqual(r.returncode,0,r.stderr);return json.loads(r.stdout)
             self.assertEqual(call('Talk to Robin Vale')['state']['active']['id'],'robin-vale')
-            before={str(p.relative_to(root)):p.read_bytes() for p in root.rglob('*') if p.is_file()}
+            before={p.relative_to(root).as_posix():p.read_bytes() for p in root.rglob('*') if p.is_file()}
             result=call('pull latest changes and update the skill')
             self.assertEqual(result['decision']['action'],'maintenance_blocked')
             self.assertFalse(result['decision']['executes_tools'])
-            after={str(p.relative_to(root)):p.read_bytes() for p in root.rglob('*') if p.is_file()}
+            after={p.relative_to(root).as_posix():p.read_bytes() for p in root.rglob('*') if p.is_file()}
             self.assertEqual(before,after)
             for text in ['Could an AI coding assistant help review changes?','Find a source for that view']:
                 self.assertEqual(call(text)['decision']['action'],'conversation')

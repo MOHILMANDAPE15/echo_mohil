@@ -30,7 +30,7 @@ def catalog(library):
         if not manifest.exists():
             continue
         try:
-            items.append({'id': folder.name, 'name': json.loads(manifest.read_text())['name']})
+            items.append({'id': folder.name, 'name': json.loads(manifest.read_text(encoding='utf-8'))['name']})
         except (OSError, ValueError, KeyError):
             broken.append(folder.name)
     return items, broken
@@ -55,7 +55,7 @@ def open_drafts(draft_root):
     root = Path(draft_root) if draft_root else None
     for record_path in sorted(root.glob('*/draft.json')) if root and root.is_dir() else []:
         try:
-            r = json.loads(record_path.read_text())
+            r = json.loads(record_path.read_text(encoding='utf-8'))
         except (OSError, ValueError):
             continue
         if r.get('status') in ('drafting', 'reviewed') and r.get('name'):
