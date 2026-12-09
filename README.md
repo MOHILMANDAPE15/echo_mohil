@@ -24,6 +24,18 @@ It runs inside your AI coding agent, right where you code, plan and research. Yo
   <br><sub>Condensed from a real test run.</sub>
 </p>
 
+## Not just famous people
+
+Echo works for the people you actually learn from too: your tech lead, a mentor, the sharpest reviewer on your team. Give it the material you're allowed to use and it builds the same sourced echo:
+
+- Slack threads or channels you've exported
+- Code review comments and design docs
+- Meeting notes, emails, talks and recordings
+
+Say **"Create an echo of my tech lead Sam from these files"** and attach them. Echoes of private people are built only from what you supply, never from web searches, and they stay in your own project.
+
+Want Echo to pull straight from Slack, Notion or Google Docs? [Vote for the one you'd use](https://github.com/romene-dev/echo/issues/3) and we'll build the most requested one first.
+
 ## How well it works
 
 Same echoes, same tasks, judged blind (1 to 5) against an earlier version of the skill:
@@ -99,6 +111,7 @@ Dieter Rams's principles as a brief
 | Say | What happens |
 | --- | --- |
 | **Create an echo of [name]** | Researches their own words: beliefs, working principles, and how they speak. |
+| **Create an echo of [name] from these files** | Builds an echo of someone you know (a lead, a mentor) only from the material you attach. |
 | **Create an echo** + any description | Invents a custom character, e.g. "a strict code reviewer who hates clever one-liners". Say "Talk to [name]" to start. |
 | **Ask [name] to review this** | Reviews your code, design, doc or plan against their principles, with specific fixes. |
 | **How would [name] plan this?** | Does the work their way: a plan, a refactor, copy, a training block. |
