@@ -6,7 +6,13 @@ Run everything from the repository root:
 sh scripts/test.sh
 ```
 
-This runs every suite under `evaluation/` and validates the samples. CI runs the same script on Python 3.10 and 3.12. Core helpers use only the standard library. Optional PDF extraction uses `pypdf` (see `requirements-optional.txt`); without it, those intake tests skip.
+Or on Windows PowerShell (or any OS with Python 3.10+):
+
+```bash
+python scripts/test.py
+```
+
+This runs every suite under `evaluation/` and validates the samples. CI runs `sh scripts/test.sh` on Ubuntu and Windows across Python 3.10 and 3.12. Core helpers use only the standard library. Optional PDF extraction uses `pypdf` (see `requirements-optional.txt`); without it, those intake tests skip.
 
 Check a library of saved echoes:
 

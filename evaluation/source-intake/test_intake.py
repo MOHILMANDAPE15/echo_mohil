@@ -129,5 +129,26 @@ class IntakeTests(unittest.TestCase):
             p=Path(d)/'long.txt';p.write_text('x'*(m.MAX_TEXT+1))
             r=m.extract({'id':'long','type':'text','locator':str(p)},{'source_policy':'supplied-only','allowed_sources':[str(p)]},Path(d))
         self.assertEqual(r['status'],'partial');self.assertTrue(r['observed_coverage']['truncated'])
+    def test_windows_ocr_candidate_and_invocation(self):
+        fake_rows=[{'text':'Review the results before scaling.','confidence':None,'bounding_box':[0.03,0.25,0.71,0.19]}]
+        fake_proc=type('P',(),{'stdout':json.dumps(fake_rows)})()
+        def fake_which(name):return r'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe' if name=='powershell' else None
+        with patch.object(m.sys,'platform','win32'),patch.object(m.shutil,'which',side_effect=fake_which),patch.object(m.subprocess,'run',return_value=fake_proc) as run_mock:
+            self.assertEqual(m.capabilities()['image_ocr_candidate'],'windows_ocr')
+            rows,method=m.ocr(FIX/'note.png')
+        self.assertEqual(method,'windows_ocr_local_ocr')
+        self.assertEqual(rows,fake_rows)
+        cmd=run_mock.call_args.args[0]
+        self.assertEqual(cmd[0],'powershell')
+        self.assertTrue(cmd[-2].endswith('ocr_windows.ps1'))
+    def test_image_ocr_extracts_fixture_text(self):
+        if not m.capabilities()['image_ocr_candidate']:self.skipTest('No local OCR engine available')
+        r=self.extract('note.png','image')
+        if r['status']=='unavailable':self.skipTest('Local OCR engine unavailable in this environment')
+        self.assertEqual(r['status'],'partial')
+        self.assertEqual(r['evidence_layer'],'image_ocr')
+        self.assertEqual(r['visual_analysis'],'ocr_text_only')
+        joined=' '.join(s['text'] for s in r['segments'])
+        self.assertIn('Review the results before scaling',joined)
 
 if __name__=='__main__':unittest.main()
