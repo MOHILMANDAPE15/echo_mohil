@@ -31,7 +31,7 @@ def capabilities():
         'python': sys.executable,
         'pdf_text': bool(importlib.util.find_spec('pypdf')),
         'pdf_page_preparation': bool(shutil.which('pdftoppm')),
-        'image_ocr_candidate': 'tesseract' if shutil.which('tesseract') else ('macos_vision' if sys.platform == 'darwin' and shutil.which('cc') else None),
+        'image_ocr_candidate': 'tesseract' if shutil.which('tesseract') else ('macos_vision' if sys.platform == 'darwin' and shutil.which('cc') else ('windows_ocr' if sys.platform == 'win32' and shutil.which('powershell') else None)),
         'video_probe': bool(shutil.which('ffprobe')),
         'video_frame_preparation': bool(shutil.which('ffmpeg')),
         'audio_transcription': False,
@@ -152,14 +152,17 @@ def transcript_lines(text):
 
 def ocr(path):
     if shutil.which('tesseract'):
-        result = subprocess.run(['tesseract', str(path), 'stdout'], capture_output=True, text=True, timeout=60, check=True)
+        result = subprocess.run(['tesseract', str(path), 'stdout'], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=60, check=True)
         return [{'text': result.stdout, 'confidence': None}], 'tesseract_local_ocr'
     if sys.platform == 'darwin' and shutil.which('cc'):
         with tempfile.TemporaryDirectory(prefix='persona-ocr-') as cache:
             binary = str(Path(cache)/'ocr')
-            subprocess.run(['cc', '-fobjc-arc', '-framework', 'Foundation', '-framework', 'Vision', '-framework', 'ImageIO', '-framework', 'CoreGraphics', str(Path(__file__).with_name('ocr_macos.m')), '-o', binary], capture_output=True, text=True, timeout=30, check=True)
-            result = subprocess.run([binary, str(path)], capture_output=True, text=True, timeout=30, check=True)
+            subprocess.run(['cc', '-fobjc-arc', '-framework', 'Foundation', '-framework', 'Vision', '-framework', 'ImageIO', '-framework', 'CoreGraphics', str(Path(__file__).with_name('ocr_macos.m')), '-o', binary], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=30, check=True)
+            result = subprocess.run([binary, str(path)], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=30, check=True)
             return json.loads(result.stdout), 'macos_vision_local_ocr'
+    if sys.platform == 'win32' and shutil.which('powershell'):
+        result = subprocess.run(['powershell', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', str(Path(__file__).with_name('ocr_windows.ps1')), str(path)], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=60, check=True)
+        return json.loads(result.stdout), 'windows_ocr_local_ocr'
     raise RuntimeError('No local OCR engine available')
 
 
@@ -218,7 +221,7 @@ def _extract(item, request, output_dir):
             path = Path(locator).expanduser().resolve()
             if not path.is_file(): raise FileNotFoundError('Media file unavailable')
             if not shutil.which('ffprobe'): raise RuntimeError('ffprobe unavailable')
-            probe = subprocess.run(['ffprobe', '-v', 'error', '-show_format', '-show_streams', '-of', 'json', str(path)], capture_output=True, text=True, timeout=20, check=True)
+            probe = subprocess.run(['ffprobe', '-v', 'error', '-show_format', '-show_streams', '-of', 'json', str(path)], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=20, check=True)
             metadata = json.loads(probe.stdout)
             duration = float(metadata.get('format', {}).get('duration', 0))
             r.update(status='partial', method='ffprobe_metadata_only', evidence_layer='metadata_only')
