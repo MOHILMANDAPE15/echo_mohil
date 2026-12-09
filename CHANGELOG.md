@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Codex plugin manifest.** `.codex-plugin/plugin.json` so Echo can be listed and installed as a Codex plugin, plus a square icon and a short privacy note.
+- **Private people in the README.** Make an echo of your tech lead or mentor from files you supply; vote for Slack, Notion or Google Docs importers in issue #3.
+- **Windows support** (thanks @MOHILMANDAPE15): UTF-8 file handling, portable paths, and CI on Windows.
+- **CI hardening.** GitHub Actions pinned to commit SHAs, read-only token, Dependabot for action updates.
+
 ## 1.0.0 (2026-11-30)
 
 First public release.
