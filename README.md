@@ -78,6 +78,12 @@ python3 echo/scripts/install_project.py --host claude --project /path/to/your/pr
 
 Use `--host codex` if your agent reads skills from `.agents/skills/`. Requires Python 3.10+.
 
+**Skills CLI** (Claude Code, Codex, Cursor and other agents):
+
+```bash
+npx skills add romene-dev/echo
+```
+
 **Skill installer:**
 
 ```text
